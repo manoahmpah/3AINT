@@ -6,7 +6,13 @@ Ce projet utilise **`uv`**, le gestionnaire de packages et d'environnements Pyth
 
 ### 1. Prérequis
 
-Assurez-vous d'avoir installé `uv` sur votre machine. Si ce n'est pas le cas, ouvrez votre terminal (PowerShell sur Windows) et exécutez :
+Assurez-vous d'avoir installé `uv` sur votre machine. 
+
+```PowerShell
+uv --version
+```
+
+Si ce n'est pas le cas, ouvrez votre terminal (PowerShell sur Windows) et exécutez :
 
 ```powershell
 powershell -ExecutionPolicy ByPass -c "irm https://astral.sh | iex"

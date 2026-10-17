@@ -43,8 +43,16 @@ uv sync
 
 ---
 
-## 💻 Comment lancer le projet
+# 💻 Comment lancer le projet
 
 ```powershell
 uv run python manicMinelayers.py
+```
+
+# 🧪 Phase de test
+
+Plusieurs tests ont étais écrit afin de pourvoir éprouver la solidité de notre code et pour pouvoir savoir si nous respectons correctement l'énoncer. vous pouvez lancer les tests en faissant :
+
+```PowerShell
+uv run pytest
 ```

@@ -66,7 +66,7 @@ class ManicMinelayers:
             
             return False, "Vous ne pouvez pas placer votre pion ici !"   
     def move(self, i:int, j:int):
-        if self.__board[i][j] == 3:
+        if self.__board[i][j] == 3 or self.__board[i][j] == (self.__playerToPlay%2)+1:
             return
 
         if self.__isPossibleToMove(i, j):
@@ -119,7 +119,5 @@ if __name__ == "__main__":
     manicMinelayers.put(0, 0)
     manicMinelayers.put(3, 9)
 
-    manicMinelayers.move(2, 1)
-    manicMinelayers.move(1, 8)
-    manicMinelayers.move(0, 0)
+    
     print(manicMinelayers)

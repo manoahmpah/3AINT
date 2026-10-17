@@ -7,7 +7,7 @@ class ManicMinelayers:
         self.__m: int                                           = m # nombre de ligne
         self.__n: int                                           = n # nombre de column
         self.__positions: list[tuple[int | None, int | None]]   = [(None, None), (None, None)] # Traker des positions de chaque joueurs
-    def __str__(self):
+    def __str__(self) -> str:
         board = ""
         for i in range(self.__m):
             board += f"{chr(ord('A')+i)} |"
@@ -117,9 +117,9 @@ class ManicMinelayers:
 if __name__ == "__main__":
     manicMinelayers = ManicMinelayers(5, 10)
     manicMinelayers.put(0, 0)
-    manicMinelayers.put(0, 9)
+    manicMinelayers.put(3, 9)
+
     manicMinelayers.move(2, 1)
-    manicMinelayers.move(2, 8)
-    manicMinelayers.move(0, 2)
-    manicMinelayers.move(4, 7)
+    manicMinelayers.move(1, 8)
+    manicMinelayers.move(0, 0)
     print(manicMinelayers)

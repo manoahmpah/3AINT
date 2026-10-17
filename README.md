@@ -6,7 +6,7 @@ Ce projet utilise **`uv`**, le gestionnaire de packages et d'environnements Pyth
 
 ### 1. Prérequis
 
-Assurez-vous d'avoir installé `uv` sur votre machine. 
+Assurez-vous d'avoir installé `uv` sur votre machine.
 
 ```PowerShell
 uv --version
@@ -46,5 +46,5 @@ uv sync
 ## 💻 Comment lancer le projet
 
 ```powershell
-uv run python votre_script.py
+uv run python manicMinelayers.py
 ```

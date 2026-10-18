@@ -5,11 +5,15 @@ from aint3.manicMinelayers import ManicMinelayers
 class ManicMinelayersGUI:
     def __init__(self, m:int, n:int):
         pygame.init()
+        pygame.display.set_caption("Manic Minemayer - Manoah Antoine Mathis")
+        whiteKnight = pygame.image.load(os.path.join('src/aint3/images', 'wn.png'))
+        pygame.display.set_icon(whiteKnight)
         self.game = ManicMinelayers(m, n)
 
-        self.screen = pygame.display.set_mode((100 * n, 100 * m))
+        self.screen = pygame.display.set_mode(((100 * n) + 300, 100 * m))
         self.clock = pygame.time.Clock()      
     def display(self):
+        self.screen.fill((48, 46, 43))
         COLOR = [(119, 149, 86), (235, 236, 208)]
         iCOLOR = 1
         blackKnight = pygame.image.load(os.path.join('src/aint3/images', 'bn.png'))
@@ -35,7 +39,6 @@ class ManicMinelayersGUI:
             self.game.put(x, y)
         else:
             self.game.move(x, y)
-
     def run(self):
         running = True
         while running:

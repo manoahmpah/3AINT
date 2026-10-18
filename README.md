@@ -29,8 +29,8 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 Placez-vous à la racine du projet et téléchargez la bonne version de Python :
 
 ```powershell
-uv python install 3.15
-uv python pin 3.15
+uv python install 3.13
+uv python pin 3.13
 ```
 
 ### 3. Création de l'environnement et installation des dépendances

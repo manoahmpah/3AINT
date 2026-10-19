@@ -1,6 +1,6 @@
 # 3AINT - Guide d'installation et de lancement
 
-Ce projet utilise **`uv`**, le gestionnaire de packages et d'environnements Python. L'environnement est configuré pour tourner sous **Python 3.15**.
+Ce projet utilise **`uv`**, le gestionnaire de packages et d'environnement Python. L'environnement est configuré pour tourner sous **Python 3.15**.
 
 ## 🚀 Installation rapide
 
@@ -51,7 +51,7 @@ uv run python manicMinelayers.py
 
 # 🧪 Phase de test
 
-Plusieurs tests ont étais écrit afin de pourvoir éprouver la solidité de notre code et pour pouvoir savoir si nous respectons correctement l'énoncer. vous pouvez lancer les tests en faissant :
+Plusieurs tests ont été écrits afin de pouvoir éprouver la solidité de notre code et si nous respectons correctement l'énoncée. vous pouvez lancer les tests en faisant :
 
 ```PowerShell
 uv run pytest

@@ -1,3 +1,6 @@
+import copy
+
+
 class ManicMinelayers:
     # == private method == # 
     def __init__(self, m:int , n:int):
@@ -43,6 +46,21 @@ class ManicMinelayers:
 
 
         return possibilities
+    def __movesOf(self, player:int) -> list[tuple[int, int]]:
+        # Coups licites (cases vides uniquement) du joueur donné, phase de placement comprise
+        if self.__nPlayers < 2:
+            if player != self.__playerToPlay: return []
+            j = 0 if self.__nPlayers == 0 else self.__n - 1
+            return [(i, j) for i in range(self.__m) if self.__board[i][j] == 0]
+
+        x, y = self.__positions[player - 1]
+        if x is None or y is None: return []
+        moves = []
+        for dX, dY in [(1, 2), (1, -2), (-1, 2), (-1, -2), (2, 1), (2, -1), (-2, 1), (-2, -1)]:
+            i, j = x + dX, y + dY
+            if 0 <= i < self.__m and 0 <= j < self.__n and self.__board[i][j] == 0:
+                moves.append((i, j))
+        return moves
     def __isPossibleToMove(self, i, j) -> bool:
         if self.__nPlayers != 2: return False
         elif (i, j) in self.__allPosibilities(): return True 
@@ -79,6 +97,29 @@ class ManicMinelayers:
             self.__board[i][j] = self.__playerToPlay
             self.__positions[iPlayer] = (i, j)
             self.__playerToPlay = (self.__playerToPlay%2) + 1
+
+    def getLegalMoves(self) -> list[tuple[int, int]]:
+        # Coups licites du joueur qui doit jouer (placement ou déplacement)
+        if self.isOver(): return []
+        return self.__movesOf(self.__playerToPlay)
+    def play(self, i:int, j:int) -> bool:
+        # Joue un coup (put pendant le placement, move ensuite). Retourne False si le coup est illégal
+        if (i, j) not in self.getLegalMoves(): return False
+        if self.__nPlayers < 2: self.put(i, j)
+        else: self.move(i, j)
+        return True
+    def getWinner(self) -> int | None:
+        # None : partie en cours, 0 : match nul, 1 ou 2 : gagnant
+        if self.__nPlayers < 2: return None
+        current = self.__playerToPlay
+        other = (current%2) + 1
+        if len(self.__movesOf(current)) > 0: return None
+        if len(self.__movesOf(other)) > 0: return other
+        return 0
+    def isOver(self) -> bool:
+        return self.getWinner() is not None
+    def copy(self) -> "ManicMinelayers":
+        return copy.deepcopy(self)
 
     # == Getter == #
     @property

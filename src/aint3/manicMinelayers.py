@@ -99,7 +99,6 @@ class ManicMinelayers:
             self.__playerToPlay = (self.__playerToPlay%2) + 1
 
     def getLegalMoves(self) -> list[tuple[int, int]]:
-        # Coups licites du joueur qui doit jouer (placement ou déplacement)
         if self.isOver(): return []
         return self.__movesOf(self.__playerToPlay)
     def play(self, i:int, j:int) -> bool:

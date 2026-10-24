@@ -1,0 +1,131 @@
+import math
+from collections import deque
+
+from manicMinelayers import ManicMinelayers
+
+
+SAUTS: list[tuple[int, int]] = [(1, 2), (1, -2), (-1, 2), (-1, -2), (2, 1), (2, -1), (-2, 1), (-2, -1)]
+
+
+class MinMax:
+    VICTOIRE: int = 1000
+    DEFAITE: int = -1000
+    NUL: int = 0
+
+    HEURISTIQUES: tuple[str, ...] = ("mobilite", "territoire", "mixte")
+
+    def __init__(self, joueur: int, profondeurMax: int = 6, typeHeuristique: str = "mixte", poidsMobilite: float = 1, poidsTerritoire: float = 2, k: float = 2):
+        if typeHeuristique not in self.HEURISTIQUES:
+            raise ValueError(f"Heuristique inconnue : {typeHeuristique} (attendu : {self.HEURISTIQUES})")
+        self.__joueur: int              = joueur
+        self.__typeHeuristique: str     = typeHeuristique
+        self.__profondeurMax: int       = profondeurMax
+        self.__poidsMobilite: float     = poidsMobilite
+        self.__poidsTerritoire: float   = poidsTerritoire
+        self.__k: float                 = k
+
+    # == Evaluation == #
+    def utilite(self, jeu: ManicMinelayers, profondeur: int = 0) -> int:
+        gagnant = jeu.getWinner()
+        if gagnant == self.__joueur: return self.VICTOIRE + profondeur
+        if gagnant == 0: return self.NUL
+        return self.DEFAITE - profondeur
+
+    def mobilite(self, jeu: ManicMinelayers) -> float:
+        moi = self.__joueur
+        adv = (moi % 2) + 1
+        return len(jeu.getMovesOf(moi)) - self.__k * len(jeu.getMovesOf(adv))
+
+    def __distances(self, jeu: ManicMinelayers, depart: tuple[int, int]) -> dict[tuple[int, int], int]:
+        plateau, m, n = jeu.getBoard, jeu.getM, jeu.getN
+        dist = {depart: 0}
+        file = deque([depart])
+        while file:
+            x, y = file.popleft()
+            for dX, dY in SAUTS:
+                i, j = x + dX, y + dY
+                if 0 <= i < m and 0 <= j < n and plateau[i][j] == 0 and (i, j) not in dist:
+                    dist[(i, j)] = dist[(x, y)] + 1
+                    file.append((i, j))
+        return dist
+
+    def territoire(self, jeu: ManicMinelayers) -> int:
+        moi = self.__joueur
+        adv = (moi % 2) + 1
+        posMoi = jeu.getPositions[moi - 1]
+        posAdv = jeu.getPositions[adv - 1]
+        if None in posMoi or None in posAdv: return 0
+
+        dMoi = self.__distances(jeu, posMoi)
+        dAdv = self.__distances(jeu, posAdv)
+        score = 0
+        for case in (dMoi.keys() | dAdv.keys()) - {posMoi, posAdv}:
+            a, b = dMoi.get(case, math.inf), dAdv.get(case, math.inf)
+            if a < b: score += 1
+            elif b < a: score -= 1
+        return score
+
+    def heuristique(self, jeu: ManicMinelayers) -> float:
+        if jeu.getNPlayers < 2: return 0
+        if self.__typeHeuristique == "mobilite": return self.mobilite(jeu)
+        if self.__typeHeuristique == "territoire": return self.territoire(jeu)
+        return self.__poidsMobilite * self.mobilite(jeu) + self.__poidsTerritoire * self.territoire(jeu)
+
+    # == Recherche == #
+    def minMax(self, jeu: ManicMinelayers, profondeur: int, alpha: float, beta: float) -> tuple[float, tuple[int, int] | None]:
+        if jeu.isOver():
+            return self.utilite(jeu, profondeur), None
+        if profondeur == 0:
+            return self.heuristique(jeu), None
+
+        coups = jeu.getLegalMoves()
+        if jeu.getPlayerToPlay == self.__joueur:
+            valeurMaxi, coupMaxi = -math.inf, coups[0]
+            for coup in coups:
+                jeuNouveau = jeu.copy()
+                jeuNouveau.play(*coup)
+                valeur, _ = self.minMax(jeuNouveau, profondeur - 1, alpha, beta)
+                if valeur > valeurMaxi:
+                    valeurMaxi, coupMaxi = valeur, coup
+                    alpha = max(alpha, valeur)
+                if valeur >= beta:
+                    return valeurMaxi, coupMaxi
+            return valeurMaxi, coupMaxi
+        else:
+            valeurMini, coupMini = math.inf, coups[0]
+            for coup in coups:
+                jeuNouveau = jeu.copy()
+                jeuNouveau.play(*coup)
+                valeur, _ = self.minMax(jeuNouveau, profondeur - 1, alpha, beta)
+                if valeur < valeurMini:
+                    valeurMini, coupMini = valeur, coup
+                    beta = min(beta, valeur)
+                if valeur <= alpha:
+                    return valeurMini, coupMini
+            return valeurMini, coupMini
+
+    def meilleurCoup(self, jeu: ManicMinelayers) -> tuple[int, int] | None:
+        if jeu.isOver(): return None
+        _, coup = self.minMax(jeu, self.__profondeurMax, -math.inf, math.inf)
+        return coup
+
+    # == Getter == #
+    @property
+    def getJoueur(self) -> int:
+        return self.__joueur
+    @property
+    def getProfondeurMax(self) -> int:
+        return self.__profondeurMax
+    @property
+    def getTypeHeuristique(self) -> str:
+        return self.__typeHeuristique
+
+    # == Setter == #
+    def setJoueur(self, newJoueur: int):
+        self.__joueur = newJoueur
+    def setProfondeurMax(self, newProfondeurMax: int):
+        self.__profondeurMax = newProfondeurMax
+    def setTypeHeuristique(self, newTypeHeuristique: str):
+        if newTypeHeuristique not in self.HEURISTIQUES:
+            raise ValueError(f"Heuristique inconnue : {newTypeHeuristique} (attendu : {self.HEURISTIQUES})")
+        self.__typeHeuristique = newTypeHeuristique

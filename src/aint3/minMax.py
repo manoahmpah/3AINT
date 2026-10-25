@@ -1,7 +1,7 @@
 import math
 from collections import deque
 
-from manicMinelayers import ManicMinelayers
+from aint3.manicMinelayers import ManicMinelayers
 
 
 SAUTS: list[tuple[int, int]] = [(1, 2), (1, -2), (-1, 2), (-1, -2), (2, 1), (2, -1), (-2, 1), (-2, -1)]

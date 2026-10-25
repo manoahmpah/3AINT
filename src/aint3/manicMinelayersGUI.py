@@ -1,6 +1,6 @@
 import pygame
 import os
-from manicMinelayers import ManicMinelayers
+from aint3.manicMinelayers import ManicMinelayers
 
 IMAGES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'images')
 

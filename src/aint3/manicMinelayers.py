@@ -47,7 +47,7 @@ class ManicMinelayers:
 
         return possibilities
     def __movesOf(self, player:int) -> list[tuple[int, int]]:
-        # Coups licites (cases vides uniquement) du joueur donné, phase de placement comprise
+        # Ajouté car je suis gentil
         if self.__nPlayers < 2:
             if player != self.__playerToPlay: return []
             j = 0 if self.__nPlayers == 0 else self.__n - 1
@@ -101,6 +101,9 @@ class ManicMinelayers:
     def getLegalMoves(self) -> list[tuple[int, int]]:
         if self.isOver(): return []
         return self.__movesOf(self.__playerToPlay)
+    def getMovesOf(self, player:int) -> list[tuple[int, int]]:
+        # Coups licites d'un joueur donné (utile aux heuristiques pour evaluer l'adversaire)
+        return self.__movesOf(player)
     def play(self, i:int, j:int) -> bool:
         # Joue un coup (put pendant le placement, move ensuite). Retourne False si le coup est illégal
         if (i, j) not in self.getLegalMoves(): return False

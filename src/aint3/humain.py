@@ -1,11 +1,11 @@
 from aint3.manicMinelayers import ManicMinelayers
+import pygame
 
 class Humain:
-    def __init__(self, pygameInstance, game: ManicMinelayers):
-        self.pygame = pygameInstance
+    def __init__(self, game: ManicMinelayers):
         self.game = game
     def handleEvent(self, event):
-        if event.type == self.pygame.MOUSEBUTTONDOWN:
-            y, x = self.pygame.mouse.get_pos()
+        if event.type == pygame.MOUSEBUTTONDOWN:
+            y, x = pygame.mouse.get_pos()
             return (x, y)
         return None

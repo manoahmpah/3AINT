@@ -33,26 +33,13 @@ class ManicMinelayersGUI:
 
             
             if self.game.getN % 2 == 0:
-                iCOLOR = (iCOLOR%2) - 1
+                iCOLOR = (iCOLOR%2) - 1           
     def handleClick(self, x:int, y:int):
         if self.game.getNPlayers < 2:
             self.game.put(x, y)
         else:
             self.game.move(x, y)
-    def run(self):
-        running = True
-        while running:
-            for event in pygame.event.get():
-                if event.type == pygame.QUIT:
-                    running = False
-                if event.type == pygame.MOUSEBUTTONDOWN:
-                    y, x = pygame.mouse.get_pos()
-                    self.handleClick(x//100, y//100)
-            self.clock.tick(60)
-            
-            self.display()
-            pygame.display.update()
 
-if __name__ == "__main__":
-    game = ManicMinelayersGUI(5, 10)
-    game.run()
+    @property
+    def getGame(self):
+        return self.game

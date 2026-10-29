@@ -28,7 +28,8 @@ class ManicMinelayersGUI:
         for i in range(self.game.getM):
             for j in range(self.game.getN):
                 pygame.draw.rect(self.screen, COLOR[iCOLOR], (100*j, 100*i, 100, 100))
-                iCOLOR = 1 - iCOLOR
+                if self.game.getN % 2 == 0:
+                    iCOLOR = (iCOLOR%2) - 1  
 
                 if self.game.getBoard[i][j] == 1: self.screen.blit(blackKnight, (100*j, 100*i))
                 elif self.game.getBoard[i][j] == 2: self.screen.blit(whiteKnight, (100*j, 100*i))
@@ -37,11 +38,6 @@ class ManicMinelayersGUI:
             
             if self.game.getN % 2 == 0:
                 iCOLOR = (iCOLOR%2) - 1           
-    def handleClick(self, x:int, y:int):
-        if self.game.getNPlayers < 2:
-            self.game.put(x, y)
-        else:
-            self.game.move(x, y)
 
     @property
     def getGame(self):

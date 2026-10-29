@@ -9,14 +9,14 @@ class Sommet:
     l'arborescence grâce à sa définition récursive (chaque sommet connaît son
     parent et ses enfants).
     """
-    def __init__(self, jeu: ManicMinelayers, coup: tuple[int, int], parent: "Sommet | None" = None):
+    def __init__(self, jeu: ManicMinelayers, coup: tuple[int, int] | None = None, parent: "Sommet | None" = None):
         self.__jeu: ManicMinelayers                 = jeu
         self.__parent: Sommet | None                = parent
         #attention : pas enfants=[] en valeur par defaut sinon tous les sommets partagent la meme liste
         self.__enfants: list[Sommet]                = []
         self.__N: int                               = 0
         self.__U: float                             = 0
-        self.__coup: tuple[int, int]         = coup
+        self.__coup: tuple[int, int] | None         = coup 
         #le joueur qui a joue le coup menant ici = celui qui ne doit plus jouer
         self.__joueur: int                          = (jeu.getPlayerToPlay % 2) + 1
         #coups licites pas encore deployes en enfants
@@ -39,7 +39,7 @@ class Sommet:
     def get_U(self) -> float:
         return self.__U
 
-    def get_coup(self) -> tuple[int, int]:
+    def get_coup(self) -> tuple[int, int] | None:
         return self.__coup 
 
     def get_joueur(self) -> int:

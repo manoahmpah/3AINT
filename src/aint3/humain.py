@@ -8,4 +8,4 @@ class Humain:
         if event.type == pygame.MOUSEBUTTONDOWN:
             y, x = pygame.mouse.get_pos()
             return (x, y)
-        return None
+        return -1, -1

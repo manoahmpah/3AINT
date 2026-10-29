@@ -110,6 +110,7 @@ class ManicMinelayers:
         if self.__nPlayers < 2: self.put(i, j)
         else: self.move(i, j)
         return True
+    
     def getWinner(self) -> int | None:
         # None : partie en cours, 0 : match nul, 1 ou 2 : gagnant
         if self.__nPlayers < 2: return None

@@ -111,5 +111,4 @@ class MCTS:
         if self.__jeu.isOver():
             return None
         coup = self.mcts()
-        self.__jeu.play(*coup)
         return coup

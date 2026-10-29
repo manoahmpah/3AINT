@@ -24,7 +24,6 @@ class Game:
         elif player2.lower() == "minmax":
             self.player2 = MinMax(1)
         self.playerToPlay: int = 2
-
     def run(self):
         running = True
         x, y = None, None
@@ -37,18 +36,18 @@ class Game:
                 if self.playerToPlay % 2 == 0 and isinstance(self.player1, Humain):
                     x, y = self.player1.handleEvent(event)
                     x, y = x//100, y//100
-                    if x != -1 and y != -1: 
-                        print(f"joueur 1 (Humain) : {x}, {y}")
-                        move_played = True
+                    if (x, y) in self.game.getGame.getLegalMoves():
+                        if x != -1 and y != -1: 
+                            move_played = True
 
             if self.playerToPlay % 2 != 0 and isinstance(self.player2, MCTS):
                 x, y = self.player2.jouer()
-                print(f"joueur 2 (AI) : {x}, {y}")
                 move_played = True
 
             if move_played and x is not None and y is not None: 
                 self.game.getGame.play(x, y)
                 self.playerToPlay = (self.playerToPlay%2) + 1
+    
 
                 
     

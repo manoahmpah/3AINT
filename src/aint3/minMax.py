@@ -56,8 +56,8 @@ class MinMax:
         posAdv = jeu.getPositions[adv - 1]
         if None in posMoi or None in posAdv: return 0
 
-        dMoi = self.__distances(jeu, posMoi)
-        dAdv = self.__distances(jeu, posAdv)
+        dMoi = self.__distances(jeu, posMoi)#ca degage
+        dAdv = self.__distances(jeu, posAdv)#ca aussi on degage
         score = 0
         for case in (dMoi.keys() | dAdv.keys()) - {posMoi, posAdv}:
             a, b = dMoi.get(case, math.inf), dAdv.get(case, math.inf)

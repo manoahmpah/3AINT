@@ -8,7 +8,7 @@ import pygame
 
 class Game:
     def __init__(self, player1: str, player2: str) -> None:
-        self.game = ManicMinelayersGUI(5, 10)
+        self.game = ManicMinelayersGUI(10, 10)
 
         if player1.lower() == "humain":
             self.player1 = Humain(self.game.getGame)
@@ -39,9 +39,25 @@ class Game:
                     if (x, y) in self.game.getGame.getLegalMoves():
                         if x != -1 and y != -1: 
                             move_played = True
+                if self.playerToPlay % 2 != 0 and isinstance(self.player2, Humain):
+                    x, y = self.player2.handleEvent(event)
+                    x, y = x//100, y//100
+                    if (x, y) in self.game.getGame.getLegalMoves():
+                        if x != -1 and y != -1: 
+                            move_played = True
+
 
             if self.playerToPlay % 2 != 0 and isinstance(self.player2, MCTS):
                 x, y = self.player2.jouer()
+                move_played = True
+            elif self.playerToPlay % 2 == 0 and isinstance(self.player1, MCTS):
+                x, y = self.player1.jouer()
+                move_played = True
+            elif self.playerToPlay % 2 != 0 and isinstance(self.player2, MinMax):
+                x, y = self.player2.meilleurCoup(self.game.getGame)
+                move_played = True
+            elif self.playerToPlay % 2 == 0 and isinstance(self.player1, MinMax):
+                x, y = self.player1.meilleurCoup(self.game.getGame)
                 move_played = True
 
             if move_played and x is not None and y is not None: 
@@ -51,12 +67,12 @@ class Game:
 
                 
     
-
+            
             self.game.clock.tick(60)
             self.game.display()
             pygame.display.update()
 
 if __name__ == "__main__":
-    game = Game("humain", "mcts")
+    game = Game("mcts", "minmax")
     game.run()
 

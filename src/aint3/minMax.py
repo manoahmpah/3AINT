@@ -52,10 +52,14 @@ class MinMax:
     def territoire(self, jeu: ManicMinelayers) -> int:
         moi = self.__joueur
         adv = (moi % 2) + 1
-        posMoi = jeu.getPositions[moi - 1]
+        posMoi = jeu.getPositions[moi - 1] if moi <= jeu.getNPlayers else None
         posAdv = jeu.getPositions[adv - 1]
-        if None in posMoi or None in posAdv: return 0
-
+        if posMoi is None or posAdv is None: return 0
+        xMoi, yMoi = posMoi
+        xAdv, yAdv = posAdv
+        if xMoi is None or yMoi is None or xAdv is None or yAdv is None: return 0
+        posMoi = (xMoi, yMoi)
+        posAdv = (xAdv, yAdv)
         dMoi = self.__distances(jeu, posMoi)#ca degage
         dAdv = self.__distances(jeu, posAdv)#ca aussi on degage
         score = 0

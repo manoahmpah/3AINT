@@ -57,6 +57,8 @@ class MCTS:
         #on part de la racine et on descend tant que le sommet est completement deploye (en tt cas ce que j'ai compris du cours)
         #en choisissant a chaque fois l enfant avec le meilleur score UCT 
         sommet_courant = self.__racine
+        if sommet_courant is None:
+            raise RuntimeError("La racine ne peut pas etre None / n'est pas initialisee")
         while not sommet_courant.est_terminal() and sommet_courant.est_completement_deploye():
             sommet_courant = sommet_courant.meilleur_enfant(self.__temperature)
         return sommet_courant
@@ -74,21 +76,34 @@ class MCTS:
         jeu = sommet_courant.get_jeu().copy()
         while not jeu.isOver():
             jeu.play(*random.choice(jeu.getLegalMoves()))
-        return jeu.getWinner()
+        resultat = jeu.getWinner()
+        if resultat is None:
+            raise RuntimeError("Une partie doit avoir un resultat / pas None")
+        return resultat
 
     def retropropagation(self, sommet_courant: Sommet, resultat: int) -> None:
         #met a jour les statistiques des sommets depuis celui ajoute lors de l etape d expansion jusqu a la racine
         #chaque sommet compte les victoires du joueur qui a joue le coup pour y arriver
         #(comme ca dans la selection chaque joueur choisit le coup qui est bon pour lui)
         #pareil ca marche donc j'ai pas toucher de la version du cours
-        while sommet_courant is not None:
+        stop = True
+        while sommet_courant is not None and stop:
             sommet_courant.mettre_a_jour_statistiques(resultat)
-            sommet_courant = sommet_courant.get_parent()
+            parent = sommet_courant.get_parent()
+            if parent is None:
+                stop = False
+            if parent is not None:
+                sommet_courant = parent
 
     def meilleur_coup(self) -> tuple[int, int]:
         #on prend l enfant le plus visite
+        if self.__racine is None:
+            raise RuntimeError("La racine ne peut pas n'etre pas initialisee / etre None")
         meilleur_enfant = max(self.__racine.get_enfants(), key=lambda enfant: enfant.get_N())
-        return meilleur_enfant.get_coup()
+        coup = meilleur_enfant.get_coup()
+        if coup is None:
+            raise RuntimeError("le meilleur enfant a obligatoirmeent un coup / pas None")
+        return coup
 
     def mcts(self) -> tuple[int, int]:
         #ba il lance tt quoi , vous etes pas idiots vous savez ce que ca fait
@@ -106,9 +121,9 @@ class MCTS:
                 break
         return self.meilleur_coup()
 
-    def jouer(self) -> tuple[int, int] | None:
+    def jouer(self) -> tuple[int | None, int | None] :
         #joue le coup choisi par le mcts (comme Human, StupidBot et MinMax) pareil jsp si on garde ou on degage pour que vos bots
         if self.__jeu.isOver():
-            return None
+            return None, None
         coup = self.mcts()
         return coup

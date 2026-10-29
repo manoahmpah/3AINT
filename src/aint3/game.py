@@ -2,7 +2,7 @@ from aint3.manicMinelayersGUI import ManicMinelayersGUI
 from aint3.humain import Humain
 from aint3.MCTS import MCTS
 from aint3.minMax import MinMax
-
+from time import sleep
 import pygame
 
 
@@ -48,31 +48,36 @@ class Game:
 
 
             if self.playerToPlay % 2 != 0 and isinstance(self.player2, MCTS):
-                x, y = self.player2.jouer()
+                move = self.player2.jouer()
+                x, y = move if move is not None else (None, None)
                 move_played = True
             elif self.playerToPlay % 2 == 0 and isinstance(self.player1, MCTS):
-                x, y = self.player1.jouer()
+                move = self.player1.jouer()
+                x, y = move if move is not None else (None, None)
                 move_played = True
-            elif self.playerToPlay % 2 != 0 and isinstance(self.player2, MinMax):
-                x, y = self.player2.meilleurCoup(self.game.getGame)
+            elif self.playerToPlay % 2 != 0 and isinstance(self.player2, MinMax) and self.player2 != None:
+                move = self.player2.meilleurCoup(self.game.getGame)
+                x, y = move if move is not None else (None, None)
                 move_played = True
-            elif self.playerToPlay % 2 == 0 and isinstance(self.player1, MinMax):
-                x, y = self.player1.meilleurCoup(self.game.getGame)
+            elif self.playerToPlay % 2 == 0 and isinstance(self.player1, MinMax) and self.player1 != None:
+                move = self.player1.meilleurCoup(self.game.getGame)
+                x, y = move if move is not None else (None, None)
                 move_played = True
 
-            if move_played and x is not None and y is not None: 
-                self.game.getGame.play(x, y)
-                self.playerToPlay = (self.playerToPlay%2) + 1
-    
-
-                
-    
+            if move_played: 
+                if x is None or y is None:
+                    running = False
+                    print(f"joueur gagnant : {self.playerToPlay}")
+                    sleep(5)
+                else:
+                    self.game.getGame.play(x, y)
+                    self.playerToPlay = (self.playerToPlay%2) + 1
             
             self.game.clock.tick(60)
             self.game.display()
             pygame.display.update()
 
 if __name__ == "__main__":
-    game = Game("mcts", "minmax")
+    game = Game("minmax", "minmax")
     game.run()
 

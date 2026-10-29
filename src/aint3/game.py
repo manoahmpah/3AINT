@@ -7,77 +7,64 @@ import pygame
 
 
 class Game:
-    def __init__(self, player1: str, player2: str) -> None:
-        self.game = ManicMinelayersGUI(10, 10)
-
-        if player1.lower() == "humain":
-            self.player1 = Humain(self.game.getGame)
-        elif  player1.lower() == "mcts":
-            self.player1 = MCTS(self.game.getGame)
-        elif  player1.lower() == "minmax":
-            self.player1 = MinMax(1)
-
-        if  player2.lower() == "humain":
-            self.player2 = Humain(self.game.getGame)
-        elif player2.lower() == "mcts":
-            self.player2 = MCTS(self.game.getGame)
-        elif player2.lower() == "minmax":
-            self.player2 = MinMax(1)
+    def __init__(self, player1: str, player2: str, m: int = 5, n: int = 10) -> None:
+        self.game = ManicMinelayersGUI(m, n)
+        
+        self.possiblesPlayersTypes = {
+            "humain": Humain(),
+            "mcts": MCTS(self.game.getGame),
+            "minmax": MinMax(1)
+        }
+        
+        self.player1 = self.possiblesPlayersTypes[player1.lower()]
+        self.player2 = self.possiblesPlayersTypes[player2.lower()]
         self.playerToPlay: int = 2
+        self.currentPlayerHasPossiblesMoves: bool = True
+        
     def run(self):
         running = True
         x, y = None, None
         while running:
-            move_played = False 
+            if not self.currentPlayerHasPossiblesMoves:
+                if self.game.getGame.doesThePlayerHaveAMove(self.playerToPlay):
+                    running = False
+                else:
+                    self.currentPlayerHasPossiblesMoves = True
+                    
+            if not running:
+                print(f"Le joueur {3 - self.playerToPlay} a gagné !")
+                sleep(5)
+                pygame.quit()
+                
+             
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     running = False
+                    
+                if event.type == pygame.MOUSEBUTTONDOWN:
+                    if (type((self.player1, self.player2)[self.playerToPlay - 1])) == Humain:
+                        x, y = (self.player1, self.player2)[self.playerToPlay - 1].getTileClicked(event) if (x, y) in self.game.getGame.getLegalMoves() else (None, None)
+
+            #ai
+            if (type((self.player1, self.player2)[self.playerToPlay - 1])) == MCTS:
+                x, y = (self.player1, self.player2)[self.playerToPlay - 1].play()
                 
-                if self.playerToPlay % 2 == 0 and isinstance(self.player1, Humain):
-                    x, y = self.player1.handleEvent(event)
-                    x, y = x//100, y//100
-                    if (x, y) in self.game.getGame.getLegalMoves():
-                        if x != -1 and y != -1: 
-                            move_played = True
-                if self.playerToPlay % 2 != 0 and isinstance(self.player2, Humain):
-                    x, y = self.player2.handleEvent(event)
-                    x, y = x//100, y//100
-                    if (x, y) in self.game.getGame.getLegalMoves():
-                        if x != -1 and y != -1: 
-                            move_played = True
-
-
-            if self.playerToPlay % 2 != 0 and isinstance(self.player2, MCTS):
-                move = self.player2.jouer()
-                x, y = move if move is not None else (None, None)
-                move_played = True
-            elif self.playerToPlay % 2 == 0 and isinstance(self.player1, MCTS):
-                move = self.player1.jouer()
-                x, y = move if move is not None else (None, None)
-                move_played = True
-            elif self.playerToPlay % 2 != 0 and isinstance(self.player2, MinMax) and self.player2 != None:
-                move = self.player2.meilleurCoup(self.game.getGame)
-                x, y = move if move is not None else (None, None)
-                move_played = True
-            elif self.playerToPlay % 2 == 0 and isinstance(self.player1, MinMax) and self.player1 != None:
-                move = self.player1.meilleurCoup(self.game.getGame)
-                x, y = move if move is not None else (None, None)
-                move_played = True
-
-            if move_played: 
-                if x is None or y is None:
-                    running = False
-                    print(f"joueur gagnant : {self.playerToPlay}")
-                    sleep(5)
-                else:
-                    self.game.getGame.play(x, y)
-                    self.playerToPlay = (self.playerToPlay%2) + 1
+            if (type((self.player1, self.player2)[self.playerToPlay - 1])) == MinMax:
+                x, y = (self.player1, self.player2)[self.playerToPlay - 1].meilleurCoup(self.game.getGame)
+            
+            if x is not None and y is not None:
+                self.game.getGame.play(x, y)
+                self.playerToPlay = 3 - self.playerToPlay
+                self.currentPlayerHasPossiblesMoves = True
+                x, y = None, None
+                
+                    
             
             self.game.clock.tick(60)
             self.game.display()
             pygame.display.update()
 
 if __name__ == "__main__":
-    game = Game("minmax", "minmax")
+    game = Game("minmax", "mcts",10, 10)
     game.run()
 

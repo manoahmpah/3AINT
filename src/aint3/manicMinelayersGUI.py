@@ -5,7 +5,7 @@ from aint3.manicMinelayers import ManicMinelayers
 IMAGES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'images')
 
 class ManicMinelayersGUI:
-    def __init__(self, m:int, n:int):
+    def __init__(self, m:int = 5, n:int = 10):
         pygame.init()
         pygame.display.set_caption("Manic Minemayer - Manoah Antoine Mathis")
         whiteKnight = pygame.image.load(os.path.join(IMAGES_DIR, 'wn.png'))

@@ -70,7 +70,11 @@ class MinMax:
         return score
 
     def heuristique(self, jeu: ManicMinelayers) -> float:
-        if jeu.getNPlayers < 2: return 0
+        if jeu.getNPlayers < 2:
+            coups = jeu.getStartingMoves()
+        else:
+            coups = jeu.getLegalMoves() 
+        
         if self.__typeHeuristique == "mobilite": return self.mobilite(jeu)
         if self.__typeHeuristique == "territoire": return self.territoire(jeu)
         return self.__poidsMobilite * self.mobilite(jeu) + self.__poidsTerritoire * self.territoire(jeu)
@@ -82,7 +86,13 @@ class MinMax:
         if profondeur == 0:
             return self.heuristique(jeu), None
 
-        coups = jeu.getLegalMoves()
+        position = jeu.getPositions[jeu.getPlayerToPlay - 1]
+
+        if position is None or position == (None, None):
+            coups = jeu.getStartingMoves()
+        else:
+            coups = jeu.getLegalMoves()
+            
         if jeu.getPlayerToPlay == self.__joueur:
             valeurMaxi, coupMaxi = -math.inf, coups[0]
             for coup in coups:

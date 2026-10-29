@@ -46,21 +46,29 @@ class ManicMinelayers:
 
 
         return possibilities
-    def __movesOf(self, player:int) -> list[tuple[int, int]]:
-        # Ajouté car je suis gentil
-        if self.__nPlayers < 2:
-            if player != self.__playerToPlay: return []
-            j = 0 if self.__nPlayers == 0 else self.__n - 1
-            return [(i, j) for i in range(self.__m) if self.__board[i][j] == 0]
 
+    
+    def __movesOf(self, player: int) -> list[tuple[int, int]]:
         x, y = self.__positions[player - 1]
-        if x is None or y is None: return []
-        moves = []
-        for dX, dY in [(1, 2), (1, -2), (-1, 2), (-1, -2), (2, 1), (2, -1), (-2, 1), (-2, -1)]:
-            i, j = x + dX, y + dY
-            if 0 <= i < self.__m and 0 <= j < self.__n and self.__board[i][j] == 0:
-                moves.append((i, j))
-        return moves
+        if x is None and y is None:
+            return []
+        directions = [
+            (1, 2), (1, -2), (-1, 2), (-1, -2),
+            (2, 1), (2, -1), (-2, 1), (-2, -1)
+        ]
+        return [
+            (i, j)
+            for dx, dy in directions
+            if 
+            0 <= (i := x + dx) < self.__m
+            and 0 <= (j := y + dy) < self.__n
+            and self.__board[i][j] == 0
+        ]
+        
+    def doesThePlayerHaveAMove (self, player: int) -> bool:
+        return len(self.__movesOf(player)) > 0
+        
+        
     def __isPossibleToMove(self, i, j) -> bool:
         if self.__nPlayers != 2: return False
         elif (i, j) in self.__allPosibilities(): return True 
@@ -98,18 +106,55 @@ class ManicMinelayers:
             self.__positions[iPlayer] = (i, j)
             self.__playerToPlay = (self.__playerToPlay%2) + 1
 
+
     def getLegalMoves(self) -> list[tuple[int, int]]:
-        if self.isOver(): return []
+        if self.isOver():
+            return []
+
+        if self.__nPlayers < 2:
+            return self.getStartingMoves()
+
         return self.__movesOf(self.__playerToPlay)
+
+    
+    def getStartingMoves(self) -> list[tuple[int, int]]:
+        if self.__nPlayers == 0:
+            col = 0
+        elif self.__nPlayers == 1:
+            col = self.__n - 1
+        else:
+            return []
+
+        return [
+            (i, col)
+            for i in range(self.__m)
+            if self.__board[i][col] == 0
+        ]
+
     def getMovesOf(self, player:int) -> list[tuple[int, int]]:
         # Coups licites d'un joueur donné (utile aux heuristiques pour evaluer l'adversaire)
         return self.__movesOf(player)
-    def play(self, i:int, j:int) -> bool:
-        # Joue un coup (put pendant le placement, move ensuite). Retourne False si le coup est illégal
-        if (i, j) not in self.getLegalMoves(): return False
-        if self.__nPlayers < 2: self.put(i, j)
-        else: self.move(i, j)
+
+    def play(self, i: int, j: int) -> bool:
+        # p1
+        if self.__nPlayers == 0:
+            if j != 0 or self.__board[i][j] != 0:
+                return False
+            return self.put(i, j)[0]
+
+        # p2
+        if self.__nPlayers == 1:
+            if j != self.__n - 1 or self.__board[i][j] != 0:
+                return False
+            return self.put(i, j)[0]
+
+        # Normal
+        if (i, j) not in self.getLegalMoves():
+            return False
+
+        self.move(i, j)
         return True
+
     
     def getWinner(self) -> int | None:
         # None : partie en cours, 0 : match nul, 1 ou 2 : gagnant

@@ -34,6 +34,7 @@ class Game:
         running = True
         x, y = None, None
         player = self.changeCurrentPlayer()
+        print(f"player: {isinstance(player, Humain)}")
         while running:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -42,7 +43,8 @@ class Game:
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     #humain
                     if (isinstance(player, Humain)):
-                        x, y = (player.getTileClicked() if (x, y) in self.game.getGame.getLegalMoves() else (None, None))
+                        x, y = player.getTileClicked() 
+                        x, y = (x, y) if (x, y) in self.game.getGame.getLegalMoves() else (None, None)
 
             #ai
             if (isinstance(player, MCTS)):
@@ -65,5 +67,5 @@ class Game:
         pygame.quit()
 
 if __name__ == "__main__":
-    game = Game("minmax", "mcts",8,10)
+    game = Game("minmax", "humain",8,10)
     game.run()

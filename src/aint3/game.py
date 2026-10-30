@@ -34,7 +34,6 @@ class Game:
         running = True
         x, y = None, None
         player = self.changeCurrentPlayer()
-        print(f"player: {isinstance(player, Humain)}")
         while running:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -54,7 +53,7 @@ class Game:
                 
             if x is not None and y is not None:
                 self.game.getGame.play(x, y)
-                self.changeCurrentPlayer()
+                player = self.changeCurrentPlayer()
                 x, y = None, None
                 running = self.checkIfGameIsOver()
                 

@@ -119,7 +119,7 @@ class MinMax:
             return valeurMini, coupMini
 
     def meilleurCoup(self, jeu: ManicMinelayers) -> tuple[int, int] | None:
-        if jeu.isOver(): return None
+        if jeu.isOver(): return None, None
         _, coup = self.__minMax(jeu, self.__profondeurMax, -math.inf, math.inf)
         return coup
 

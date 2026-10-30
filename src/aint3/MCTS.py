@@ -23,34 +23,34 @@ class MCTS:
         self.__iterations: int              = 0
 
     # == Getter == #
+    @property
     def getGame(self) -> ManicMinelayers:
         return self.__game
-
+    @property
     def getMaxIterations(self) -> int:
         return self.__maxIterations
-
+    @property
     def getTemperature(self) -> float:
         return self.__temperature
-
+    @property
     def getMaxTime(self) -> float | None:
         return self.__maxTime
-
+    @property
     def getIterations(self) -> int:
-        # nombre d'iterations reellement effectuees lors de la derniere recherche
         return self.__iterations
 
     # == Setter == #
-    def set_jeu(self, jeu: ManicMinelayers) -> None:
-        self.__game = jeu
+    def setGame(self, game: ManicMinelayers) -> None:
+        self.__game = game
 
-    def set_iterations_max(self, iterations_max: int) -> None:
-        self.__maxIterations = iterations_max
+    def setMaxIterations(self, maxIterations: int) -> None:
+        self.__maxIterations = maxIterations
 
-    def set_temperature(self, temperature: float) -> None:
+    def setTemperature(self, temperature: float) -> None:
         self.__temperature = temperature
 
-    def set_temps_max(self, temps_max: float | None) -> None:
-        self.__maxTime = temps_max
+    def setMaxTime(self, maxTime: float | None) -> None:
+        self.__maxTime = maxTime
 
     # == Etapes du MCTS == #
     def __selection(self) -> Sommet:

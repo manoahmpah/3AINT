@@ -43,14 +43,17 @@ class Game:
                     
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     if (type((self.player1, self.player2)[self.playerToPlay - 1])) == Humain:
-                        x, y = (self.player1, self.player2)[self.playerToPlay - 1].getTileClicked(event) if (x, y) in self.game.getGame.getLegalMoves() else (None, None)
+                        x, y = (self.player1, self.player2)[self.playerToPlay - 1].getTileClicked() if (x, y) in self.game.getGame.getLegalMoves() else (None, None)
 
             #ai
-            if (type((self.player1, self.player2)[self.playerToPlay - 1])) == MCTS:
-                x, y = (self.player1, self.player2)[self.playerToPlay - 1].play()
+            player = (self.player1, self.player2)[self.playerToPlay - 1]
+            if isinstance(player, MCTS):
+                x, y = player.play()
+            elif isinstance(player, MinMax):
+                coup = player.meilleurCoup(self.game.getGame)
+                if coup is not None:
+                    x, y = coup
                 
-            if (type((self.player1, self.player2)[self.playerToPlay - 1])) == MinMax:
-                x, y = (self.player1, self.player2)[self.playerToPlay - 1].meilleurCoup(self.game.getGame)
             
             if x is not None and y is not None:
                 self.game.getGame.play(x, y)
@@ -65,6 +68,5 @@ class Game:
             pygame.display.update()
 
 if __name__ == "__main__":
-    game = Game("minmax", "mcts",10, 10)
+    game = Game("minmax", "mcts")
     game.run()
-

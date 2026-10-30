@@ -59,8 +59,9 @@ class ManicMinelayers:
         return [
             (i, j)
             for dx, dy in directions
-            if 
-            0 <= (i := x + dx) < self.__m
+            if x is not None 
+            and y is not None
+            and 0 <= (i := x + dx) < self.__m
             and 0 <= (j := y + dy) < self.__n
             and self.__board[i][j] == 0
         ]
@@ -76,21 +77,23 @@ class ManicMinelayers:
 
     # == public method == # 
     def put(self, i:int, j:int) -> tuple[bool, str]:
-            if self.__nPlayers == 0 and j == 0:
-                self.__nPlayers += 1
-                self.__board[i][j] = self.__playerToPlay
-                self.__positions[0] = (i, j)
-                self.__playerToPlay = (self.__playerToPlay%2)+1
-                return True, "_"
-    
-            elif self.__nPlayers == 1 and j == (self.__n - 1):
-                self.__nPlayers += 1
-                self.__board[i][j] = self.__playerToPlay
-                self.__positions[1] = (i, j)
-                self.__playerToPlay = (self.__playerToPlay%2)+1
-                return True, "_"
+            match (self.__nPlayers, j):
+                case (0, 0):
+                    self.__nPlayers += 1
+                    self.__board[i][j] = self.__playerToPlay
+                    self.__positions[0] = (i, j)
+                    self.__playerToPlay = (self.__playerToPlay%2)+1
+                    return True, "_"
+                case (1, y) if y == self.__n - 1:
+                    self.__nPlayers += 1
+                    self.__board[i][j] = self.__playerToPlay
+                    self.__positions[1] = (i, j)
+                    self.__playerToPlay = (self.__playerToPlay%2)+1
+                    return True, "_"
+                case _:
+                    return False, "Vous ne pouvez pas placer votre pion ici !"
             
-            return False, "Vous ne pouvez pas placer votre pion ici !"   
+               
     def move(self, i:int, j:int):
         if self.__board[i][j] == 3 or self.__board[i][j] == (self.__playerToPlay%2)+1:
             return

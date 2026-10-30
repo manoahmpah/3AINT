@@ -25,13 +25,13 @@ class MinMax:
         self.__k: float                 = k
 
     # == Evaluation == #
-    def utilite(self, jeu: ManicMinelayers, profondeur: int = 0) -> int:
+    def __utilite(self, jeu: ManicMinelayers, profondeur: int = 0) -> int:
         gagnant = jeu.getWinner()
         if gagnant == self.__joueur: return self.VICTOIRE + profondeur
         if gagnant == 0: return self.NUL
         return self.DEFAITE - profondeur
 
-    def mobilite(self, jeu: ManicMinelayers) -> float:
+    def __mobilite(self, jeu: ManicMinelayers) -> float:
         moi = self.__joueur
         adv = (moi % 2) + 1
         return len(jeu.getMovesOf(moi)) - self.__k * len(jeu.getMovesOf(adv))
@@ -49,7 +49,7 @@ class MinMax:
                     file.append((i, j))
         return dist
 
-    def territoire(self, jeu: ManicMinelayers) -> int:
+    def __territory(self, jeu: ManicMinelayers) -> int:
         moi = self.__joueur
         adv = (moi % 2) + 1
         posMoi = jeu.getPositions[moi - 1] if moi <= jeu.getNPlayers else None
@@ -69,22 +69,22 @@ class MinMax:
             elif b < a: score -= 1
         return score
 
-    def heuristique(self, jeu: ManicMinelayers) -> float:
+    def __heuristics(self, jeu: ManicMinelayers) -> float:
         if jeu.getNPlayers < 2:
             coups = jeu.getStartingMoves()
         else:
             coups = jeu.getLegalMoves() 
         
-        if self.__typeHeuristique == "mobilite": return self.mobilite(jeu)
-        if self.__typeHeuristique == "territoire": return self.territoire(jeu)
-        return self.__poidsMobilite * self.mobilite(jeu) + self.__poidsTerritoire * self.territoire(jeu)
+        if self.__typeHeuristique == "mobilite": return self.__mobilite(jeu)
+        if self.__typeHeuristique == "territoire": return self.__territory(jeu)
+        return self.__poidsMobilite * self.__mobilite(jeu) + self.__poidsTerritoire * self.__territory(jeu)
 
     # == Recherche == #
-    def minMax(self, jeu: ManicMinelayers, profondeur: int, alpha: float, beta: float) -> tuple[float, tuple[int, int] | None]:
+    def __minMax(self, jeu: ManicMinelayers, profondeur: int, alpha: float, beta: float) -> tuple[float, tuple[int, int] | None]:
         if jeu.isOver():
-            return self.utilite(jeu, profondeur), None
+            return self.__utilite(jeu, profondeur), None
         if profondeur == 0:
-            return self.heuristique(jeu), None
+            return self.__heuristics(jeu), None
 
         position = jeu.getPositions[jeu.getPlayerToPlay - 1]
 
@@ -98,7 +98,7 @@ class MinMax:
             for coup in coups:
                 jeuNouveau = jeu.copy()
                 jeuNouveau.play(*coup)
-                valeur, _ = self.minMax(jeuNouveau, profondeur - 1, alpha, beta)
+                valeur, _ = self.__minMax(jeuNouveau, profondeur - 1, alpha, beta)
                 if valeur > valeurMaxi:
                     valeurMaxi, coupMaxi = valeur, coup
                     alpha = max(alpha, valeur)
@@ -110,7 +110,7 @@ class MinMax:
             for coup in coups:
                 jeuNouveau = jeu.copy()
                 jeuNouveau.play(*coup)
-                valeur, _ = self.minMax(jeuNouveau, profondeur - 1, alpha, beta)
+                valeur, _ = self.__minMax(jeuNouveau, profondeur - 1, alpha, beta)
                 if valeur < valeurMini:
                     valeurMini, coupMini = valeur, coup
                     beta = min(beta, valeur)
@@ -120,7 +120,7 @@ class MinMax:
 
     def meilleurCoup(self, jeu: ManicMinelayers) -> tuple[int, int] | None:
         if jeu.isOver(): return None
-        _, coup = self.minMax(jeu, self.__profondeurMax, -math.inf, math.inf)
+        _, coup = self.__minMax(jeu, self.__profondeurMax, -math.inf, math.inf)
         return coup
 
     # == Getter == #

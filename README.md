@@ -46,7 +46,7 @@ uv sync
 # 💻 Comment lancer le projet
 
 ```powershell
-uv run python manicMinelayers.py
+uv run python main.py
 ```
 
 # 🧪 Phase de test

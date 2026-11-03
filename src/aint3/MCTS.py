@@ -12,7 +12,6 @@ class MCTS:
     - iterations_max  : nombre maximal d'itérations par coup
     - temps_max       : temps maximal (en secondes) consacré à la recherche d'un coup (None = pas de limite)
     - temperature     : constante d'exploration c de la formule UCT
-    - antoine         : le meilleur joueur du monde, il est trop fort
     """
     def __init__(self, jeu: ManicMinelayers, iterations_max: int = 1000, temperature: float = 1.4, temps_max: float | None = None):
         self.__game: ManicMinelayers         = jeu
@@ -76,10 +75,6 @@ class MCTS:
 
         while not jeu.isOver():
             coups = jeu.getLegalMoves()
-
-            if not coups:
-                break
-
             coup = random.choice(coups)
 
             if not jeu.play(*coup):
@@ -101,14 +96,10 @@ class MCTS:
         #chaque sommet compte les victoires du joueur qui a joue le coup pour y arriver
         #(comme ca dans la selection chaque joueur choisit le coup qui est bon pour lui)
         #pareil ca marche donc j'ai pas toucher de la version du cours
-        stop = True
-        while sommet_courant is not None and stop:
-            sommet_courant.updateStatistics(resultat)
-            parent = sommet_courant.getParent()
-            if parent is None:
-                stop = False
-            if parent is not None:
-                sommet_courant = parent
+        sommet: Sommet | None = sommet_courant
+        while sommet is not None:
+            sommet.updateStatistics(resultat)
+            sommet = sommet.getParent()
 
     def __bestMove(self) -> tuple[int, int]:
         #on prend l enfant le plus visite

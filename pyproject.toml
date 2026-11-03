@@ -1,14 +1,12 @@
 [project]
 name = "aint3"
 version = "0.1.0"
-description = "
-Ce jeu oppose deux joueurs contrôlant chacun un pion qui se déplace comme un cavalier d'échecs sur une grille (par défaut 5x10). Après s'être positionnés respectivement sur la première et la dernière colonne, les joueurs déplacent tour à tour leur pion, laissant un obstacle permanent sur chaque case quittée. Le premier joueur qui parvient à bloquer complètement son adversaire tout en ayant encore un coup possible remporte la partie ; sinon, la rencontre se solde par un match nul.
-"
+description = "Ce jeu oppose deux joueurs contrôlant chacun un pion qui se déplace comme un cavalier d'échecs sur une grille (par défaut 5x10). Après s'être positionnés respectivement sur la première et la dernière colonne, les joueurs déplacent tour à tour leur pion, laissant un obstacle permanent sur chaque case quittée. Le premier joueur qui parvient à bloquer complètement son adversaire tout en ayant encore un coup possible remporte la partie ; sinon, la rencontre se solde par un match nul."
 readme = "README.md"
 authors = [
-    { name = "Manoah", email = "manoahmpah@gmail.com" }
-    { name = "Antoine", email = "brossard.antoine0@gmail.com" }
-    { name = "Mathis", email = "mathis.metzger@supinfo.com" }
+    { "name" = "Manoah", "email" = "manoahmpah@gmail.com" },
+    { "name" = "Antoine", "email" = "brossard.antoine0@gmail.com" },
+    { "name" = "Mathis", "email" = "mathis.metzger@supinfo.com" }
 ]
 requires-python = ">=3.12"
 dependencies = [

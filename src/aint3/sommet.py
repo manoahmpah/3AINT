@@ -68,21 +68,13 @@ class Sommet:
         if not self.__unexploredMoves:
             raise RuntimeError("Aucun coup à explorer")
 
-        while self.__unexploredMoves:
-            index = random.randrange(len(self.__unexploredMoves))
-            coup = self.__unexploredMoves[index]
-
-            jeuEnfant = self.__game.copy()
-
-            if jeuEnfant.play(*coup):
-                enfant = Sommet(jeuEnfant, coup, self)
-                self.__addChild(enfant)
-                return enfant
-
-            # Discard an invalid move to avoid retrying it forever.
-            self.__unexploredMoves.pop(index)
-
-        raise RuntimeError("Aucun coup légal disponible pour l'expansion")
+        coup = self.__unexploredMoves[random.randrange(len(self.__unexploredMoves))]
+        jeuEnfant = self.__game.copy()
+        if not jeuEnfant.play(*coup):
+            raise RuntimeError(f"Coup illégal pendant l'expansion : {coup}")
+        enfant = Sommet(jeuEnfant, coup, self)
+        self.__addChild(enfant)
+        return enfant
 
 
     def updateStatistics(self, gagnant: int) -> None:

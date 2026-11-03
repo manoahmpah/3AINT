@@ -5,7 +5,7 @@ class StupidBot:
         self.game = game
     @property
     def getPos(self) -> tuple[int, int]:
-        legalMove = game.getLegalMoves()
+        legalMove = self.game.getLegalMoves()
         return (legalMove[randrange(0, len(legalMove))])
 
 if __name__ == "__main__":

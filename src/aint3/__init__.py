@@ -1,6 +1,6 @@
-from time import sleep
 import pygame
 from aint3.game import Game
+from aint3.tournoi import Tournoi
 import os
 IMAGES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'images')
 
@@ -8,18 +8,13 @@ class home :
     def __init__(self):
         #ici on affiche 2 bouttons pour que le user choisice entre le mode de 1v1 ou le mode de tournoi entre toutes les IA
         #il va aussi choisir la taille m et n du plateau de jeu
-        # self.game: Game | None = None                #ceci est la future instance de la classe Game qui sera crée quand le user choisira le mode de jeu
-        pass
-
-    def home(self):
-        #ici on affiche 2 bouttons pour que le user choisice entre le mode de 1v1 ou le mode de tournoi entre toutes les IA
-        pass
+        self.game: Game | None = None
 
 
     def run(self):
         pygame.init()
         whiteKnight = pygame.image.load(os.path.join(IMAGES_DIR, 'wn.png'))
-        pygame.display.set_caption("Manic Minemayer - Manoah Antoine Mathis")
+        pygame.display.set_caption("Manic Minelayers - Manoah Antoine Mathis")
         screen = pygame.display.set_mode((800, 600))
         pygame.font.init()
         pygame.display.set_icon(whiteKnight)
@@ -29,7 +24,7 @@ class home :
         small_font = pygame.font.Font(None, 26)
 
         # La même liste est volontairement utilisée pour les deux joueurs.
-        players = ["humain", "minmax", "IA gloutonne", "mcts"]
+        players = ["humain", "minmax", "stupidbot", "mcts"]
         page = "home"
         selected_players = [0, 0]
         board_sizes = ["5", "10"]
@@ -54,7 +49,8 @@ class home :
                             page = "1v1"
                             notice = ""
                         elif pygame.Rect(220, 320, 360, 70).collidepoint(x, y):
-                            notice = "Le mode tournoi n'est pas encore disponible."
+                            Tournoi().run()
+                            running = False
                     else:
                         #ici on gere la selection du nombre n et m du plateau de jeu et on gere la selection des joueurs
                         # Les tailles m et n sont des champs de saisie, pas des boutons.
@@ -153,6 +149,5 @@ class home :
         label = font.render(text, True, (255, 255, 255))
         screen.blit(label, label.get_rect(center=rect.center))
 
-if __name__ == "__main__":
-    main = home()
-    main.run()
+def main():
+    home().run()

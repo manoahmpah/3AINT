@@ -1,21 +1,18 @@
 from aint3.manicMinelayersGUI import ManicMinelayersGUI
-from aint3.humain import Humain
 from aint3.MCTS import MCTS
 from aint3.minMax import MinMax
-from time import sleep
+from aint3.stupidBot import StupidBot
 import pygame
 
 class Tournoi:
-    def __init__(self):
-        pass
-        
+    def __init__(self, nbParties: int = 100):
+        self.nbParties = nbParties
 
     def run(self):
         fabricants = {
-            "minMax1": lambda: MinMax(1),
-            "minMax2": lambda: MinMax(2),
-            "MCTS": MCTS,
-            "stupideBot": lambda: None,
+            "minMax": lambda joueur, jeu: MinMax(joueur),
+            "MCTS": lambda joueur, jeu: MCTS(jeu),
+            "stupideBot": lambda joueur, jeu: StupidBot(jeu),
         }
         stats = {nom: {"victoires": 0, "defaites": 0, "nulles": 0,
                    "victoires_en_commencant": 0,
@@ -27,58 +24,45 @@ class Tournoi:
                  for nom in fabricants}
 
         def obtenir_coup(joueur, jeu):
-            cases = [(i, j) for i, ligne in enumerate(jeu.getBoard)
-                     for j, valeur in enumerate(ligne) if valeur == 0]
-            if not cases:
+            coups = jeu.getLegalMoves()
+            if not coups:
                 return None
-            if joueur is None:
-                return cases[0]
             if isinstance(joueur, MinMax):
                 coup = joueur.meilleurCoup(jeu)
+            elif isinstance(joueur, MCTS):
+                coup = joueur.play()
             else:
-                coup = joueur.jouer()
-            return tuple(coup) if coup is not None and tuple(coup) in cases else cases[0]
-
-        def resultat(jeu):
-            for nom in ("getWinner", "getGagnant", "winner", "gagnant"):
-                valeur = getattr(jeu, nom, None)
-                valeur = valeur() if callable(valeur) else valeur
-                if valeur in (1, 2):
-                    return valeur
-            return None
+                coup = joueur.getPos
+            return tuple(coup) if tuple(coup) in coups else coups[0]
 
         noms = list(fabricants)
         for indice, nom_a in enumerate(noms):
             for nom_b in noms[indice + 1:]:
-                for partie in range(100):
+                for partie in range(self.nbParties):
                     self.game = ManicMinelayersGUI()
-                    joueurs = [fabricants[nom_a](), fabricants[nom_b]()]
-                    joueur = partie % 2
-                    gagnant = None
                     jeu = self.game.getGame
+                    ordre = (nom_a, nom_b) if partie % 2 == 0 else (nom_b, nom_a)
+                    joueurs = [fabricants[ordre[0]](1, jeu), fabricants[ordre[1]](2, jeu)]
 
-                    for _ in range(jeu.getM * jeu.getN):
+                    while not jeu.isOver():
                         for evenement in pygame.event.get():
                             if evenement.type == pygame.QUIT:
                                 return stats
-                        coup = obtenir_coup(joueurs[joueur], jeu)
+                        coup = obtenir_coup(joueurs[jeu.getPlayerToPlay - 1], jeu)
                         if coup is None:
                             break
                         jeu.play(*coup)
-                        gagnant = resultat(jeu)
                         self.game.display()
                         pygame.display.update()
-                        if gagnant in (1, 2):
-                            break
-                        joueur = 1 - joueur
                         self.game.clock.tick(60)
 
+                    gagnant = jeu.getWinner()
                     if gagnant in (1, 2):
-                        vainqueur = (nom_a, nom_b)[gagnant - 1]
-                        perdant = nom_b if vainqueur == nom_a else nom_a
+                        vainqueur = ordre[gagnant - 1]
+                        perdant = ordre[2 - gagnant]
                         stats[vainqueur]["victoires"] += 1
                         stats[perdant]["defaites"] += 1
-                        if gagnant - 1 == partie % 2:
+                        if gagnant == 1:
                             stats[vainqueur]["victoires_en_commencant"] += 1
                             stats[perdant]["defaites_sans_commencer"] += 1
                         else:
@@ -87,8 +71,7 @@ class Tournoi:
                     else:
                         stats[nom_a]["nulles"] += 1
                         stats[nom_b]["nulles"] += 1
-                        commencant = (nom_a, nom_b)[partie % 2]
-                        autre = nom_b if commencant == nom_a else nom_a
+                        commencant, autre = ordre
                         stats[commencant]["nulles_en_commencant"] += 1
                         stats[autre]["nulles_sans_commencer"] += 1
 
@@ -103,6 +86,7 @@ class Tournoi:
                 f"{score['defaites']} défaites, {score['nulles']} nulles"
             )
 
+        titres = {0, len(lignes) + 1}
         lignes.extend(("", "Avantage du premier joueur"))
         for nom, score in stats.items():
             victoires_en_commencant = score["victoires_en_commencant"]
@@ -124,11 +108,18 @@ class Tournoi:
         texte = pygame.font.Font(None, 26)
         y = 20
         for indice, ligne in enumerate(lignes):
-            police = titre if indice in (0, 5) else texte
+            police = titre if indice in titres else texte
             rendu = police.render(ligne, True, (255, 255, 255))
             ecran.blit(rendu, (20, y))
-            y += 42 if indice in (0, 5) else 30
+            y += 42 if indice in titres else 30
         pygame.display.flip()
+
+        attente = True
+        while attente:
+            for evenement in pygame.event.get():
+                if evenement.type == pygame.QUIT:
+                    attente = False
+            self.game.clock.tick(30)
 
         return stats
     

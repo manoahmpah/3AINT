@@ -7,7 +7,7 @@ IMAGES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'images')
 class ManicMinelayersGUI:
     def __init__(self, m:int = 5, n:int = 10):
         pygame.init()
-        pygame.display.set_caption("Manic Minemayer - Manoah Antoine Mathis")
+        pygame.display.set_caption("Manic Minelayers - Manoah Antoine Mathis")
         whiteKnight = pygame.image.load(os.path.join(IMAGES_DIR, 'wn.png'))
         blackKnight = pygame.image.load(os.path.join(IMAGES_DIR, 'bn.png'))
         pygame.display.set_icon(whiteKnight)
@@ -20,24 +20,15 @@ class ManicMinelayersGUI:
         self.blackKnight = pygame.transform.scale(blackKnight.convert_alpha(), (100, 100))
     def display(self):
         self.screen.fill((48, 46, 43))
-        COLOR = [(119, 149, 86), (235, 236, 208)]
-        iCOLOR = 1
-        blackKnight = self.blackKnight
-        whiteKnight = self.whiteKnight
+        COLOR = [(235, 236, 208), (119, 149, 86)]
 
         for i in range(self.game.getM):
             for j in range(self.game.getN):
-                pygame.draw.rect(self.screen, COLOR[iCOLOR], (100*j, 100*i, 100, 100))
-                if self.game.getN % 2 == 0:
-                    iCOLOR = (iCOLOR%2) - 1  
+                pygame.draw.rect(self.screen, COLOR[(i + j) % 2], (100*j, 100*i, 100, 100))
 
-                if self.game.getBoard[i][j] == 1: self.screen.blit(blackKnight, (100*j, 100*i))
-                elif self.game.getBoard[i][j] == 2: self.screen.blit(whiteKnight, (100*j, 100*i))
+                if self.game.getBoard[i][j] == 1: self.screen.blit(self.blackKnight, (100*j, 100*i))
+                elif self.game.getBoard[i][j] == 2: self.screen.blit(self.whiteKnight, (100*j, 100*i))
                 elif self.game.getBoard[i][j] == 3: pygame.draw.rect(self.screen, (235, 97, 80), (100*j, 100*i, 100, 100))
-
-            
-            if self.game.getN % 2 == 0:
-                iCOLOR = (iCOLOR%2) - 1           
 
     @property
     def getGame(self):

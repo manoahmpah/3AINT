@@ -1,6 +1,3 @@
-import copy
-
-
 class ManicMinelayers:
     # == private method == # 
     def __init__(self, m:int , n:int):
@@ -11,46 +8,22 @@ class ManicMinelayers:
         self.__n: int                                           = n # nombre de column
         self.__positions: list[tuple[int | None, int | None]]   = [(None, None), (None, None)] # Traker des positions de chaque joueurs
     def __str__(self) -> str:
+        symbols = {0: " ", 1: "x", 2: "o", 3: "/"}
         board = ""
         for i in range(self.__m):
             board += f"{chr(ord('A')+i)} |"
             for j in range(self.__n):
-                if self.__board[i][j] == 0:
-                    board += " |"
-                elif self.__board[i][j] == 1:
-                    board += "x|"
-                elif self.__board[i][j] == 2:
-                    board += "o|"
-                elif self.__board[i][j] == 3:
-                    board += "/|"
+                board += f"{symbols[self.__board[i][j]]}|"
             board += f"\n"
         board += "  "
         board += " -"*(self.__n) + f"\n"
         board += "  "
         for i in range(self.__n): board += f" {i + 1}"
         return board
-    def __allPosibilities(self) -> list[tuple[int, int]]:
-        possibilities = []
-        iPlayer = self.__playerToPlay - 1
-        x, y = self.__positions[iPlayer]
-        if x is None or y is None: return possibilities
 
-        for pos in [(1, -2), (2, -1), (1, 2), (2, 1)]:
-            rX, rY = pos
-            symX, symY = tuple(-x for x in pos)
-            if 0 <= x - rX < self.__m and 0 <= y - rY < self.__n:
-                possibilities += [(x-rX, y-rY)]
-
-            if 0 <= x - symX < self.__m and 0 <= y - symY < self.__n:
-                possibilities += [(x-symX, y-symY)]
-
-
-        return possibilities
-
-    
     def __movesOf(self, player: int) -> list[tuple[int, int]]:
         x, y = self.__positions[player - 1]
-        if x is None and y is None:
+        if x is None or y is None:
             return []
         directions = [
             (1, 2), (1, -2), (-1, 2), (-1, -2),
@@ -59,55 +32,40 @@ class ManicMinelayers:
         return [
             (i, j)
             for dx, dy in directions
-            if x is not None 
-            and y is not None
-            and 0 <= (i := x + dx) < self.__m
+            if 0 <= (i := x + dx) < self.__m
             and 0 <= (j := y + dy) < self.__n
             and self.__board[i][j] == 0
         ]
         
     def doesThePlayerHaveAMove (self, player: int) -> bool:
         return len(self.__movesOf(player)) > 0
-        
-        
-    def __isPossibleToMove(self, i, j) -> bool:
-        if self.__nPlayers != 2: return False
-        elif (i, j) in self.__allPosibilities(): return True 
-        return False
+
 
     # == public method == # 
     def put(self, i:int, j:int) -> tuple[bool, str]:
-            match (self.__nPlayers, j):
-                case (0, 0):
-                    self.__nPlayers += 1
-                    self.__board[i][j] = self.__playerToPlay
-                    self.__positions[0] = (i, j)
-                    self.__playerToPlay = (self.__playerToPlay%2)+1
-                    return True, "_"
-                case (1, y) if y == self.__n - 1:
-                    self.__nPlayers += 1
-                    self.__board[i][j] = self.__playerToPlay
-                    self.__positions[1] = (i, j)
-                    self.__playerToPlay = (self.__playerToPlay%2)+1
-                    return True, "_"
-                case _:
-                    return False, "Vous ne pouvez pas placer votre pion ici !"
-            
-               
-    def move(self, i:int, j:int):
-        if self.__board[i][j] == 3 or self.__board[i][j] == (self.__playerToPlay%2)+1:
-            return
+        col = 0 if self.__nPlayers == 0 else self.__n - 1
+        if self.__nPlayers >= 2 or j != col or not 0 <= i < self.__m or self.__board[i][j] != 0:
+            return False, "Vous ne pouvez pas placer votre pion ici !"
+        self.__board[i][j] = self.__playerToPlay
+        self.__positions[self.__nPlayers] = (i, j)
+        self.__nPlayers += 1
+        self.__playerToPlay = (self.__playerToPlay%2)+1
+        return True, ""
 
-        if self.__isPossibleToMove(i, j):
-            iPlayer = self.__playerToPlay - 1
-            x, y = self.__positions[iPlayer]
+    def move(self, i:int, j:int) -> bool:
+        if self.__nPlayers != 2 or (i, j) not in self.__movesOf(self.__playerToPlay):
+            return False
 
-            if x is not None and y is not None: self.__board[x][y] = 3 
-            else: return False
-            
-            self.__board[i][j] = self.__playerToPlay
-            self.__positions[iPlayer] = (i, j)
-            self.__playerToPlay = (self.__playerToPlay%2) + 1
+        iPlayer = self.__playerToPlay - 1
+        x, y = self.__positions[iPlayer]
+        if x is None or y is None:
+            return False
+
+        self.__board[x][y] = 3
+        self.__board[i][j] = self.__playerToPlay
+        self.__positions[iPlayer] = (i, j)
+        self.__playerToPlay = (self.__playerToPlay%2) + 1
+        return True
 
 
     def getLegalMoves(self) -> list[tuple[int, int]]:
@@ -139,24 +97,9 @@ class ManicMinelayers:
         return self.__movesOf(player)
 
     def play(self, i: int, j: int) -> bool:
-        # p1
-        if self.__nPlayers == 0:
-            if j != 0 or self.__board[i][j] != 0:
-                return False
+        if self.__nPlayers < 2:
             return self.put(i, j)[0]
-
-        # p2
-        if self.__nPlayers == 1:
-            if j != self.__n - 1 or self.__board[i][j] != 0:
-                return False
-            return self.put(i, j)[0]
-
-        # Normal
-        if (i, j) not in self.getLegalMoves():
-            return False
-
-        self.move(i, j)
-        return True
+        return self.move(i, j)
 
     
     def getWinner(self) -> int | None:
@@ -170,7 +113,14 @@ class ManicMinelayers:
     def isOver(self) -> bool:
         return self.getWinner() is not None
     def copy(self) -> "ManicMinelayers":
-        return copy.deepcopy(self)
+        new = ManicMinelayers.__new__(ManicMinelayers)
+        new.__board = [row[:] for row in self.__board]
+        new.__playerToPlay = self.__playerToPlay
+        new.__nPlayers = self.__nPlayers
+        new.__m = self.__m
+        new.__n = self.__n
+        new.__positions = list(self.__positions)
+        return new
 
     # == Getter == #
     @property
@@ -191,20 +141,6 @@ class ManicMinelayers:
     @property
     def getPositions(self):
         return self.__positions
-
-    # == Setter == #
-    def setBoard(self, newBoard:list[list[int]]):
-        self.__board = newBoard
-    def setPlayerToPlay(self, newPlayer: int):
-        self.__playerToPlay = newPlayer
-    def setNPlayer(self, newNPlayer: int):
-        self.__nPlayers = newNPlayer
-    def setM(self, newM:int):
-        self.__m = newM
-    def setN(self, newN:int):
-        self.__n = newN
-    def setPosiotns(self, newPositions: list[tuple[int | None, int | None]]):
-        self.__positions = newPositions
 
 if __name__ == "__main__":
     manicMinelayers = ManicMinelayers(5, 10)

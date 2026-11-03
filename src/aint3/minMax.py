@@ -52,11 +52,8 @@ class MinMax:
     def __territory(self, jeu: ManicMinelayers) -> int:
         moi = self.__joueur
         adv = (moi % 2) + 1
-        posMoi = jeu.getPositions[moi - 1] if moi <= jeu.getNPlayers else None
-        posAdv = jeu.getPositions[adv - 1]
-        if posMoi is None or posAdv is None: return 0
-        xMoi, yMoi = posMoi
-        xAdv, yAdv = posAdv
+        xMoi, yMoi = jeu.getPositions[moi - 1]
+        xAdv, yAdv = jeu.getPositions[adv - 1]
         if xMoi is None or yMoi is None or xAdv is None or yAdv is None: return 0
         posMoi = (xMoi, yMoi)
         posAdv = (xAdv, yAdv)
@@ -70,11 +67,6 @@ class MinMax:
         return score
 
     def __heuristics(self, jeu: ManicMinelayers) -> float:
-        if jeu.getNPlayers < 2:
-            coups = jeu.getStartingMoves()
-        else:
-            coups = jeu.getLegalMoves() 
-        
         if self.__typeHeuristique == "mobilite": return self.__mobilite(jeu)
         if self.__typeHeuristique == "territoire": return self.__territory(jeu)
         return self.__poidsMobilite * self.__mobilite(jeu) + self.__poidsTerritoire * self.__territory(jeu)
@@ -86,13 +78,8 @@ class MinMax:
         if profondeur == 0:
             return self.__heuristics(jeu), None
 
-        position = jeu.getPositions[jeu.getPlayerToPlay - 1]
+        coups = jeu.getLegalMoves()
 
-        if position is None or position == (None, None):
-            coups = jeu.getStartingMoves()
-        else:
-            coups = jeu.getLegalMoves()
-            
         if jeu.getPlayerToPlay == self.__joueur:
             valeurMaxi, coupMaxi = -math.inf, coups[0]
             for coup in coups:
@@ -118,10 +105,10 @@ class MinMax:
                     return valeurMini, coupMini
             return valeurMini, coupMini
 
-    def meilleurCoup(self, jeu: ManicMinelayers) -> tuple[int, int] | None:
+    def meilleurCoup(self, jeu: ManicMinelayers) -> tuple[int | None, int | None]:
         if jeu.isOver(): return None, None
         _, coup = self.__minMax(jeu, self.__profondeurMax, -math.inf, math.inf)
-        return coup
+        return coup if coup is not None else (None, None)
 
     # == Getter == #
     @property

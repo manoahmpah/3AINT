@@ -1,6 +1,6 @@
 # 3AINT - Guide d'installation et de lancement
 
-Ce projet utilise **`uv`**, le gestionnaire de packages et d'environnement Python. L'environnement est configuré pour tourner sous **Python 3.15**.
+Ce projet utilise **`uv`**, le gestionnaire de packages et d'environnement Python. L'environnement est configuré pour tourner sous **Python 3.13**.
 
 ## 🚀 Installation rapide
 
@@ -24,7 +24,7 @@ Pour les Mac / linux la commande est :
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-### 2. Configuration du projet et de Python 3.15
+### 2. Configuration du projet et de Python 3.13
 
 Placez-vous à la racine du projet et téléchargez la bonne version de Python :
 
@@ -46,7 +46,7 @@ uv sync
 # 💻 Comment lancer le projet
 
 ```powershell
-uv run python main.py
+uv run 3aint
 ```
 
 # 🧪 Phase de test

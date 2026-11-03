@@ -1,4 +1,3 @@
-from aint3.manicMinelayers import ManicMinelayers
 import pygame
 
 class Humain:

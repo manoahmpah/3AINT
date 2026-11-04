@@ -24,7 +24,7 @@ class home :
         small_font = pygame.font.Font(None, 26)
 
         # La même liste est volontairement utilisée pour les deux joueurs.
-        players: list[str] = ["humain", "minmax", "stupidbot", "mcts"]
+        players: list[str] = ["humain", "minmax", "stupidbot", "mcts", "glouton"]
         page: str = "home"
         selected_players: list[int] = [0, 0]
         board_sizes: list[str] = ["5", "10"]
@@ -67,7 +67,7 @@ class home :
                             column_x = 70 + player_number * 380
                             for player_index in range(len(players)):
                                 player_rect = pygame.Rect(
-                                    column_x, 225 + player_index * 42, 300, 36
+                                    column_x, 225 + player_index * 36, 300, 36
                                 )
                                 if player_rect.collidepoint(x, y):
                                     selected_players[player_number] = player_index
@@ -121,7 +121,7 @@ class home :
                     )
                     screen.blit(player_label, (column_x + 95, 215))
                     for player_index, player in enumerate(players):
-                        rect = pygame.Rect(column_x, 225 + player_index * 42, 300, 36)
+                        rect = pygame.Rect(column_x, 225 + player_index * 36, 300, 36)
                         colour = (
                             (55, 125, 210)
                             if selected_players[player_number] == player_index

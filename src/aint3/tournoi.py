@@ -3,12 +3,15 @@ from aint3.manicMinelayersGUI import ManicMinelayersGUI
 from aint3.MCTS import MCTS
 from aint3.minMax import MinMax
 from aint3.stupidBot import StupidBot
+from aint3.glouton import Glouton
+from aint3.manicMinelayers import ManicMinelayers
 import pygame
 
 class Tournoi:
-    def __init__(self, nbParties: int = 100):
-        self.__nbParties: int                       = nbParties
-        self.__game: ManicMinelayersGUI | None      = None
+    def __init__(self, nbParties: int = 10, m: int = 5, n: int = 10):
+        self.__nbParties = nbParties
+        self.__m = m
+        self.__n = n
 
     # == Getter == #
     @property
@@ -21,9 +24,17 @@ class Tournoi:
 
     def run(self) -> dict[str, dict[str, int]]:
         fabricants = {
-            "minMax": lambda joueur, jeu: MinMax(jeu, joueur),
-            "MCTS": lambda joueur, jeu: MCTS(jeu),
-            "stupideBot": lambda joueur, jeu: StupidBot(jeu),
+        "MCTS": lambda joueur, jeu: MCTS(jeu),
+        "stupideBot": lambda joueur, jeu: StupidBot(jeu),
+        "glouton": lambda joueur, jeu: Glouton(joueur),
+        "minMax_mobilite": lambda joueur, jeu: MinMax(
+            joueur,
+            typeHeuristique="mobilite"
+        ),
+        "minMax_territoire": lambda joueur, jeu: MinMax(
+            joueur,
+            typeHeuristique="territoire"
+        ),
         }
         stats: dict[str, dict[str, int]] = {nom: {"victoires": 0, "defaites": 0, "nulles": 0,
                    "victoires_en_commencant": 0,
@@ -41,33 +52,50 @@ class Tournoi:
             if isinstance(joueur, MinMax):
                 x, y = joueur.meilleurCoup()
             elif isinstance(joueur, MCTS):
-                x, y = joueur.play()
+                coup = joueur.play()
+            elif isinstance(joueur, Glouton):
+                coup = joueur.meilleurCoup(jeu)
             else:
-                x, y = joueur.getPos
-            if x is None or y is None or (x, y) not in coups:
-                return coups[0]
-            return (x, y)
+                coup = joueur.getPos
+            coup_tuple = tuple(coup)
+            if len(coup_tuple) == 2:
+                i, j = coup_tuple
+                if isinstance(i, int) and isinstance(j, int) and (i, j) in coups:
+                    return i, j
+            return coups[0]
 
         noms = list(fabricants)
         for indice, nom_a in enumerate(noms):
             for nom_b in noms[indice + 1:]:
-                for partie in range(self.__nbParties):
-                    self.__game = ManicMinelayersGUI()
-                    jeu = self.__game.getGame
+                for partie in range(self.nbParties):
+                    afficher = partie == 0
+
+                    if afficher:
+                        self.game = ManicMinelayersGUI(self.m, self.n)
+                        jeu = self.game.getGame
+                    else:
+                        jeu = ManicMinelayers(self.m, self.n)
+
                     ordre = (nom_a, nom_b) if partie % 2 == 0 else (nom_b, nom_a)
                     joueurs: list = [fabricants[ordre[0]](1, jeu), fabricants[ordre[1]](2, jeu)]
 
                     while not jeu.isOver():
-                        for evenement in pygame.event.get():
-                            if evenement.type == pygame.QUIT:
-                                return stats
+                        if afficher:
+                            for evenement in pygame.event.get():
+                                if evenement.type == pygame.QUIT:
+                                    return stats
+
                         coup = obtenir_coup(joueurs[jeu.getPlayerToPlay - 1], jeu)
+
                         if coup is None:
                             break
+
                         jeu.play(*coup)
-                        self.__game.display()
-                        pygame.display.update()
-                        self.__game.tick(60)
+
+                        if afficher:
+                            self.game.display()
+                            pygame.display.update()
+                            self.game.clock.tick(60)
 
                     gagnant = jeu.getWinner()
                     if gagnant in (1, 2):
@@ -135,4 +163,3 @@ class Tournoi:
             self.__game.tick(30)
 
         return stats
-    

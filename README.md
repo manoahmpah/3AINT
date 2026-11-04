@@ -15,7 +15,7 @@ uv --version
 Si ce n'est pas le cas, ouvrez votre terminal (PowerShell sur Windows) et exécutez :
 
 ```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh | iex"
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
 ```
 
 Pour les Mac / linux la commande est :

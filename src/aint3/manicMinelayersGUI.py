@@ -18,8 +18,10 @@ class ManicMinelayersGUI:
         self.__whiteKnight: pygame.Surface  = pygame.transform.scale(whiteKnight.convert_alpha(), (TAILLE_CASE, TAILLE_CASE))
         self.__blackKnight: pygame.Surface  = pygame.transform.scale(blackKnight.convert_alpha(), (TAILLE_CASE, TAILLE_CASE))
 
-    def display(self) -> None:
-        self.__screen.fill((48, 46, 43))
+        self.screen = pygame.display.set_mode(((100 * n), 100 * m))
+        self.clock = pygame.time.Clock()
+    def display(self):
+        self.screen.fill((48, 46, 43))
         COLOR = [(235, 236, 208), (119, 149, 86)]
         plateau = self.__game.getBoard
         t = TAILLE_CASE

@@ -1,0 +1,102 @@
+site_name: Manic Minelayers — 3AINT
+site_description: Documentation du projet 3AINT, un jeu de cavaliers à deux joueurs et ses intelligences artificielles.
+site_author: Manoah, Antoine, Mathis
+site_url: https://manoahmpah.github.io/3AINT/
+repo_url: https://github.com/manoahmpah/3AINT
+repo_name: manoahmpah/3AINT
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  language: fr
+  logo: logo.png
+  favicon: logo.png
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Passer en mode sombre
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Passer en mode clair
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+
+nav:
+  - Accueil: index.md
+  - Démarrage:
+      - Installation: installation.md
+      - Règles du jeu: regles.md
+  - Architecture: architecture.md
+  - Intelligences artificielles:
+      - Vue d'ensemble: ia/index.md
+      - Glouton: ia/glouton.md
+      - MinMax: ia/minmax.md
+      - MCTS: ia/mcts.md
+  - Tournoi: tournoi.md
+  - Documentation technique:
+      - Sommaire: technique/index.md
+      - Structures de données: technique/structures.md
+      - Classes — moteur: technique/classes-moteur.md
+      - Classes — joueurs: technique/classes-joueurs.md
+      - Classes — interface: technique/classes-interface.md
+      - Algorithmes: technique/algorithmes.md
+      - Heuristiques: technique/heuristiques.md
+      - 2.7 — Joueur glouton: technique/glouton.md
+  - Référence API:
+      - ManicMinelayers: reference/manicMinelayers.md
+      - Joueurs: reference/joueurs.md
+      - Partie & tournoi: reference/partie.md
+
+plugins:
+  - search:
+      lang: fr
+  - mkdocstrings:
+      handlers:
+        python:
+          paths: [src]
+          options:
+            show_source: true
+            show_root_heading: true
+            show_signature_annotations: true
+            separate_signature: true
+            members_order: source
+            filters: ["!^_[^_]"]
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js

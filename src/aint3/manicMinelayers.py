@@ -50,7 +50,7 @@ class ManicMinelayers:
         self.__board[i][j] = self.__playerToPlay
         self.__positions[self.__nPlayers] = (i, j)
         self.__nPlayers += 1
-        self.__playerToPlay = (self.__playerToPlay%2)+1
+        self.__playerToPlay = (self.__playerToPlay%2) + 1
         return True, ""
 
     def move(self, i:int, j:int) -> bool:

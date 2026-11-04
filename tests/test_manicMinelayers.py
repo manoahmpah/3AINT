@@ -86,5 +86,15 @@ def test_random_games_end_with_a_result():
 
 
 def test_minmax_returns_legal_move(placedGame):
-    coup = MinMax(1, profondeurMax=3).meilleurCoup(placedGame)
+    coup = MinMax(placedGame, 1, profondeurMax=3).meilleurCoup()
     assert coup in placedGame.getLegalMoves()
+
+
+def test_board_and_positions_are_encapsulated(placedGame):
+    plateau = placedGame.getBoard
+    plateau[0][0] = 3
+    positions = placedGame.getPositions
+    positions[0] = (4, 4)
+    assert placedGame.getBoard[0][0] == 1
+    assert placedGame.getCell(0, 0) == 1
+    assert placedGame.getPositions[0] == (0, 0)

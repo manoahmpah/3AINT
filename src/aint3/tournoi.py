@@ -6,11 +6,21 @@ import pygame
 
 class Tournoi:
     def __init__(self, nbParties: int = 100):
-        self.nbParties = nbParties
+        self.__nbParties: int                       = nbParties
+        self.__game: ManicMinelayersGUI | None      = None
+
+    # == Getter == #
+    @property
+    def getNbParties(self) -> int:
+        return self.__nbParties
+
+    # == Setter == #
+    def setNbParties(self, nbParties: int) -> None:
+        self.__nbParties = nbParties
 
     def run(self):
         fabricants = {
-            "minMax": lambda joueur, jeu: MinMax(joueur),
+            "minMax": lambda joueur, jeu: MinMax(jeu, joueur),
             "MCTS": lambda joueur, jeu: MCTS(jeu),
             "stupideBot": lambda joueur, jeu: StupidBot(jeu),
         }
@@ -28,7 +38,7 @@ class Tournoi:
             if not coups:
                 return None
             if isinstance(joueur, MinMax):
-                coup = joueur.meilleurCoup(jeu)
+                coup = joueur.meilleurCoup()
             elif isinstance(joueur, MCTS):
                 coup = joueur.play()
             else:
@@ -38,9 +48,9 @@ class Tournoi:
         noms = list(fabricants)
         for indice, nom_a in enumerate(noms):
             for nom_b in noms[indice + 1:]:
-                for partie in range(self.nbParties):
-                    self.game = ManicMinelayersGUI()
-                    jeu = self.game.getGame
+                for partie in range(self.__nbParties):
+                    self.__game = ManicMinelayersGUI()
+                    jeu = self.__game.getGame
                     ordre = (nom_a, nom_b) if partie % 2 == 0 else (nom_b, nom_a)
                     joueurs = [fabricants[ordre[0]](1, jeu), fabricants[ordre[1]](2, jeu)]
 
@@ -52,9 +62,9 @@ class Tournoi:
                         if coup is None:
                             break
                         jeu.play(*coup)
-                        self.game.display()
+                        self.__game.display()
                         pygame.display.update()
-                        self.game.clock.tick(60)
+                        self.__game.tick(60)
 
                     gagnant = jeu.getWinner()
                     if gagnant in (1, 2):
@@ -76,7 +86,7 @@ class Tournoi:
                         stats[autre]["nulles_sans_commencer"] += 1
 
         ecran = pygame.display.get_surface()
-        if ecran is None:
+        if ecran is None or self.__game is None:
             return stats
 
         lignes = ["Scores du tournoi"]
@@ -119,7 +129,7 @@ class Tournoi:
             for evenement in pygame.event.get():
                 if evenement.type == pygame.QUIT:
                     attente = False
-            self.game.clock.tick(30)
+            self.__game.tick(30)
 
         return stats
     

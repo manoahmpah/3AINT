@@ -7,6 +7,7 @@ class Glouton:
     """Joueur glouton : choisit le coup qui donne la meilleure position juste apres l'avoir joue,
     sans anticiper la reponse de l'adversaire .
 
+    - jeu         : la partie en cours (instance de ManicMinelayers)
     - joueur      : numero du joueur (1 ou 2)
     - k           : poids de la mobilite adverse dans l'evaluation
     """
@@ -14,7 +15,8 @@ class Glouton:
     DEFAITE: int = -1000
     NUL: int = 0
 
-    def __init__(self, joueur: int, k: float = 1):
+    def __init__(self, jeu: ManicMinelayers, joueur: int, k: float = 1):
+        self.__jeu: ManicMinelayers = jeu
         self.__joueur: int  = joueur
         self.__k: float     = k
 
@@ -31,13 +33,13 @@ class Glouton:
         return len(jeu.getMovesOf(moi)) - self.__k * len(jeu.getMovesOf(adv))
 
 
-    def meilleurCoup(self, jeu: ManicMinelayers) -> tuple[int, int] | None:
+    def meilleurCoup(self) -> tuple[int, int] | None:
         #la on choisi le meilleur coup donc on simule tt les coups possibles et on prend celui qui a la meilleure "evaluation"
-        coups = jeu.getLegalMoves()
+        coups = self.__jeu.getLegalMoves()
         if not coups: return None
         meilleurs, valeurMaxi = [], None
         for coup in coups:
-            jeuNouveau = jeu.copy()
+            jeuNouveau = self.__jeu.copy()
             jeuNouveau.play(*coup)
             valeur = self.__evaluer(jeuNouveau)
             if valeurMaxi is None or valeur > valeurMaxi:
@@ -47,10 +49,14 @@ class Glouton:
         # en cas d'egalite on tire au hasard pour ne pas toujours jouer la meme partie
         return random.choice(meilleurs)
 
+    def getJeu(self) -> ManicMinelayers:
+        return self.__jeu
     def getJoueur(self) -> int:
         return self.__joueur
     def getK(self) -> float:
         return self.__k
+    def setJeu(self, newJeu: ManicMinelayers):
+        self.__jeu = newJeu
     def setJoueur(self, newJoueur: int):
         self.__joueur = newJoueur
     def setK(self, newK: float):
@@ -61,8 +67,8 @@ if __name__ == "__main__":
     #a degager pour tester le joueur glouton
 
     jeu = ManicMinelayers(5, 10)
-    bots = {1: Glouton(1), 2: Glouton(2)}
+    bots = {1: Glouton(jeu, 1), 2: Glouton(jeu, 2)}
     while not jeu.isOver():
-        jeu.play(*bots[jeu.getPlayerToPlay].meilleurCoup(jeu))
+        jeu.play(*bots[jeu.getPlayerToPlay].meilleurCoup())
     print(jeu)
     print(f"gagnant : {jeu.getWinner()}")

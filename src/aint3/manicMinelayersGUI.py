@@ -3,6 +3,7 @@ import os
 from aint3.manicMinelayers import ManicMinelayers
 
 IMAGES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'images')
+TAILLE_CASE: int = 100
 
 class ManicMinelayersGUI:
     def __init__(self, m:int = 5, n:int = 10):
@@ -11,25 +12,30 @@ class ManicMinelayersGUI:
         whiteKnight = pygame.image.load(os.path.join(IMAGES_DIR, 'wn.png'))
         blackKnight = pygame.image.load(os.path.join(IMAGES_DIR, 'bn.png'))
         pygame.display.set_icon(whiteKnight)
-        self.game = ManicMinelayers(m, n)
+        self.__game: ManicMinelayers        = ManicMinelayers(m, n)
+        self.__screen: pygame.Surface       = pygame.display.set_mode(((TAILLE_CASE * n) + 300, TAILLE_CASE * m))
+        self.__clock: pygame.time.Clock     = pygame.time.Clock()
+        self.__whiteKnight: pygame.Surface  = pygame.transform.scale(whiteKnight.convert_alpha(), (TAILLE_CASE, TAILLE_CASE))
+        self.__blackKnight: pygame.Surface  = pygame.transform.scale(blackKnight.convert_alpha(), (TAILLE_CASE, TAILLE_CASE))
 
-        self.screen = pygame.display.set_mode(((100 * n) + 300, 100 * m))
-        self.clock = pygame.time.Clock()
-        # LMAO c'était chargé 60 fois par seconde avant, là c'est juste une fois
-        self.whiteKnight = pygame.transform.scale(whiteKnight.convert_alpha(), (100, 100))
-        self.blackKnight = pygame.transform.scale(blackKnight.convert_alpha(), (100, 100))
-    def display(self):
-        self.screen.fill((48, 46, 43))
+    def display(self) -> None:
+        self.__screen.fill((48, 46, 43))
         COLOR = [(235, 236, 208), (119, 149, 86)]
+        plateau = self.__game.getBoard
+        t = TAILLE_CASE
 
-        for i in range(self.game.getM):
-            for j in range(self.game.getN):
-                pygame.draw.rect(self.screen, COLOR[(i + j) % 2], (100*j, 100*i, 100, 100))
+        for i in range(self.__game.getM):
+            for j in range(self.__game.getN):
+                pygame.draw.rect(self.__screen, COLOR[(i + j) % 2], (t*j, t*i, t, t))
 
-                if self.game.getBoard[i][j] == 1: self.screen.blit(self.blackKnight, (100*j, 100*i))
-                elif self.game.getBoard[i][j] == 2: self.screen.blit(self.whiteKnight, (100*j, 100*i))
-                elif self.game.getBoard[i][j] == 3: pygame.draw.rect(self.screen, (235, 97, 80), (100*j, 100*i, 100, 100))
+                if plateau[i][j] == 1: self.__screen.blit(self.__blackKnight, (t*j, t*i))
+                elif plateau[i][j] == 2: self.__screen.blit(self.__whiteKnight, (t*j, t*i))
+                elif plateau[i][j] == 3: pygame.draw.rect(self.__screen, (235, 97, 80), (t*j, t*i, t, t))
+
+    def tick(self, fps: int) -> None:
+        # limite le nombre d'images par seconde (remplace l'acces direct a l'horloge)
+        self.__clock.tick(fps)
 
     @property
-    def getGame(self):
-        return self.game
+    def getGame(self) -> ManicMinelayers:
+        return self.__game

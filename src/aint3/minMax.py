@@ -14,9 +14,10 @@ class MinMax:
 
     HEURISTIQUES: tuple[str, ...] = ("mobilite", "territoire", "mixte")
 
-    def __init__(self, joueur: int, profondeurMax: int = 6, typeHeuristique: str = "mixte", poidsMobilite: float = 1, poidsTerritoire: float = 2, k: float = 2):
+    def __init__(self, jeu: ManicMinelayers, joueur: int, profondeurMax: int = 6, typeHeuristique: str = "mixte", poidsMobilite: float = 1, poidsTerritoire: float = 2, k: float = 2):
         if typeHeuristique not in self.HEURISTIQUES:
             raise ValueError(f"Heuristique inconnue : {typeHeuristique} (attendu : {self.HEURISTIQUES})")
+        self.__jeu: ManicMinelayers     = jeu
         self.__joueur: int              = joueur
         self.__typeHeuristique: str     = typeHeuristique
         self.__profondeurMax: int       = profondeurMax
@@ -105,12 +106,15 @@ class MinMax:
                     return valeurMini, coupMini
             return valeurMini, coupMini
 
-    def meilleurCoup(self, jeu: ManicMinelayers) -> tuple[int | None, int | None]:
-        if jeu.isOver(): return None, None
-        _, coup = self.__minMax(jeu, self.__profondeurMax, -math.inf, math.inf)
+    def meilleurCoup(self) -> tuple[int | None, int | None]:
+        if self.__jeu.isOver(): return None, None
+        _, coup = self.__minMax(self.__jeu, self.__profondeurMax, -math.inf, math.inf)
         return coup if coup is not None else (None, None)
 
     # == Getter == #
+    @property
+    def getJeu(self) -> ManicMinelayers:
+        return self.__jeu
     @property
     def getJoueur(self) -> int:
         return self.__joueur
@@ -122,6 +126,8 @@ class MinMax:
         return self.__typeHeuristique
 
     # == Setter == #
+    def setJeu(self, newJeu: ManicMinelayers):
+        self.__jeu = newJeu
     def setJoueur(self, newJoueur: int):
         self.__joueur = newJoueur
     def setProfondeurMax(self, newProfondeurMax: int):

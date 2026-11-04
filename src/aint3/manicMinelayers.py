@@ -124,8 +124,11 @@ class ManicMinelayers:
 
     # == Getter == #
     @property
-    def getBoard(self):
-        return self.__board
+    def getBoard(self) -> list[list[int]]:
+        # sinon ça passe depuis l'extérieur
+        return [row[:] for row in self.__board]
+    def getCell(self, i: int, j: int) -> int:
+        return self.__board[i][j]
     @property
     def getPlayerToPlay(self):
         return self.__playerToPlay
@@ -139,8 +142,8 @@ class ManicMinelayers:
     def getN(self):
         return self.__n
     @property
-    def getPositions(self):
-        return self.__positions
+    def getPositions(self) -> list[tuple[int | None, int | None]]:
+        return list(self.__positions)
 
 if __name__ == "__main__":
     manicMinelayers = ManicMinelayers(5, 10)

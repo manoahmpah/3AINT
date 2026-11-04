@@ -1,6 +1,8 @@
 class ManicMinelayers:
     # == private method == # 
     def __init__(self, m:int , n:int):
+        if m < 1 or n < 2: # sinon ça se finit jamais
+            raise ValueError(f"Plateau {m}x{n} invalide : il faut m >= 1 et n >= 2")
         self.__board: list[list[int]]                           = [[0 for _ in range(n)] for _ in range(m)]
         self.__playerToPlay: int                                = 1 # Le joueur qui doit jouer (soit 1 soit 2)
         self.__nPlayers: int                                    = 0 # nombre de joueur.euse.s sur le __board actuellement
@@ -107,8 +109,11 @@ class ManicMinelayers:
         if self.__nPlayers < 2: return None
         current = self.__playerToPlay
         other = (current%2) + 1
-        if len(self.__movesOf(current)) > 0: return None
-        if len(self.__movesOf(other)) > 0: return other
+        currentCanMove = len(self.__movesOf(current)) > 0
+        otherCanMove = len(self.__movesOf(other)) > 0
+        if currentCanMove and otherCanMove: return None
+        if currentCanMove: return current
+        if otherCanMove: return other
         return 0
     def isOver(self) -> bool:
         return self.getWinner() is not None

@@ -98,3 +98,12 @@ def test_board_and_positions_are_encapsulated(placedGame: ManicMinelayers) -> No
     assert placedGame.getBoard[0][0] == 1
     assert placedGame.getCell(0, 0) == 1
     assert placedGame.getPositions[0] == (0, 0)
+
+def test_board_too_small_is_refused() -> None:
+    for m, n in [(0, 10), (5, 1), (1, 1), (-1, 3)]:
+        with pytest.raises(ValueError):
+            ManicMinelayers(m, n)
+    game = ManicMinelayers(1, 2)
+    assert game.play(0, 0)
+    assert game.play(0, 1)
+    assert game.getWinner() == 0

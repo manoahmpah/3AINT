@@ -76,10 +76,10 @@ class home :
                         if pygame.Rect(300, 465, 200, 55).collidepoint(x, y):
                             try:
                                 m, n = (int(value) for value in board_sizes)
-                                if m <= 0 or n <= 0:
+                                if m < 1 or n < 2:
                                     raise ValueError
                             except ValueError:
-                                notice = "Les tailles m et n doivent être des entiers positifs."
+                                notice = "Il faut m >= 1 et n >= 2 (nombres entiers)."
                             else:
                                 first = players[selected_players[0]]
                                 second = players[selected_players[1]]

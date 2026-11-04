@@ -13,7 +13,7 @@ class ManicMinelayersGUI:
         pygame.display.set_icon(whiteKnight)
         self.game = ManicMinelayers(m, n)
 
-        self.screen = pygame.display.set_mode(((100 * n) + 300, 100 * m))
+        self.screen = pygame.display.set_mode(((100 * n), 100 * m))
         self.clock = pygame.time.Clock()
         # LMAO c'était chargé 60 fois par seconde avant, là c'est juste une fois
         self.whiteKnight = pygame.transform.scale(whiteKnight.convert_alpha(), (100, 100))

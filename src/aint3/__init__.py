@@ -5,13 +5,13 @@ import os
 IMAGES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'images')
 
 class home :
-    def __init__(self):
+    def __init__(self) -> None:
         #ici on affiche 2 bouttons pour que le user choisice entre le mode de 1v1 ou le mode de tournoi entre toutes les IA
         #il va aussi choisir la taille m et n du plateau de jeu
         self.__game: Game | None = None
 
 
-    def run(self):
+    def run(self) -> None:
         pygame.init()
         whiteKnight = pygame.image.load(os.path.join(IMAGES_DIR, 'wn.png'))
         pygame.display.set_caption("Manic Minelayers - Manoah Antoine Mathis")
@@ -24,13 +24,13 @@ class home :
         small_font = pygame.font.Font(None, 26)
 
         # La même liste est volontairement utilisée pour les deux joueurs.
-        players = ["humain", "minmax", "stupidbot", "mcts"]
-        page = "home"
-        selected_players = [0, 0]
-        board_sizes = ["5", "10"]
-        active_size = None
-        notice = ""
-        running = True
+        players: list[str] = ["humain", "minmax", "stupidbot", "mcts"]
+        page: str = "home"
+        selected_players: list[int] = [0, 0]
+        board_sizes: list[str] = ["5", "10"]
+        active_size: int | None = None
+        notice: str = ""
+        running: bool = True
         while running:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
@@ -116,10 +116,10 @@ class home :
                 screen.blit(heading, heading.get_rect(center=(400, 205)))
                 for player_number in range(2):
                     column_x = 70 + player_number * 380
-                    label = small_font.render(
+                    player_label = small_font.render(
                         f"Joueur {player_number + 1}", True, (255, 255, 255)
                     )
-                    screen.blit(label, (column_x + 95, 215))
+                    screen.blit(player_label, (column_x + 95, 215))
                     for player_index, player in enumerate(players):
                         rect = pygame.Rect(column_x, 225 + player_index * 42, 300, 36)
                         colour = (
@@ -143,11 +143,11 @@ class home :
         pygame.quit()
 
     @staticmethod
-    def _draw_button(screen, font, text, bounds):
+    def _draw_button(screen: pygame.Surface, font: pygame.font.Font, text: str, bounds: tuple[int, int, int, int]) -> None:
         rect = pygame.Rect(bounds)
         pygame.draw.rect(screen, (75, 75, 100), rect, border_radius=0)
         label = font.render(text, True, (255, 255, 255))
         screen.blit(label, label.get_rect(center=rect.center))
 
-def main():
+def main() -> None:
     home().run()

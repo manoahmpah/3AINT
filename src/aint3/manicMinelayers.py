@@ -6,7 +6,7 @@ class ManicMinelayers:
         self.__nPlayers: int                                    = 0 # nombre de joueur.euse.s sur le __board actuellement
         self.__m: int                                           = m # nombre de ligne
         self.__n: int                                           = n # nombre de column
-        self.__positions: list[tuple[int | None, int | None]]   = [(None, None), (None, None)] # Traker des positions de chaque joueurs
+        self.__positions: list[tuple[int, int] | tuple[None, None]] = [(None, None), (None, None)] # Traker des positions de chaque joueurs
     def __str__(self) -> str:
         symbols = {0: " ", 1: "x", 2: "o", 3: "/"}
         board = ""
@@ -20,7 +20,6 @@ class ManicMinelayers:
         board += "  "
         for i in range(self.__n): board += f" {i + 1}"
         return board
-
     def __movesOf(self, player: int) -> list[tuple[int, int]]:
         x, y = self.__positions[player - 1]
         if x is None or y is None:
@@ -68,6 +67,7 @@ class ManicMinelayers:
         return True
 
 
+
     def getLegalMoves(self) -> list[tuple[int, int]]:
         if self.isOver():
             return []
@@ -77,7 +77,7 @@ class ManicMinelayers:
 
         return self.__movesOf(self.__playerToPlay)
 
-    
+
     def getStartingMoves(self) -> list[tuple[int, int]]:
         if self.__nPlayers == 0:
             col = 0
@@ -130,19 +130,19 @@ class ManicMinelayers:
     def getCell(self, i: int, j: int) -> int:
         return self.__board[i][j]
     @property
-    def getPlayerToPlay(self):
+    def getPlayerToPlay(self) -> int:
         return self.__playerToPlay
     @property
-    def getNPlayers(self):
+    def getNPlayers(self) -> int:
         return self.__nPlayers
     @property
-    def getM(self):
+    def getM(self) -> int:
         return self.__m
     @property
-    def getN(self):
+    def getN(self) -> int:
         return self.__n
     @property
-    def getPositions(self) -> list[tuple[int | None, int | None]]:
+    def getPositions(self) -> list[tuple[int, int] | tuple[None, None]]:
         return list(self.__positions)
 
 if __name__ == "__main__":

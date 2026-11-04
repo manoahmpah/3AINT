@@ -16,7 +16,7 @@ class Humain:
         x, y = self.__getClickedPos()
         return (x // TAILLE_CASE, y // TAILLE_CASE)
 
-    def getMove(self) -> tuple[int | None, int | None]:
+    def getMove(self) -> tuple[int, int] | tuple[None, None]:
         # retourne la case cliquee si c'est un coup licite, sinon (None, None)
         coup = self.__getTileClicked()
         return coup if coup in self.__game.getLegalMoves() else (None, None)

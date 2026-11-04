@@ -115,7 +115,7 @@ class MCTS:
         #ba il lance tt quoi , vous etes pas idiots vous savez ce que ca fait
         self.__root = Sommet(self.__game.copy())
         self.__iterations = 0
-        debut = time.perf_counter()
+        debut: float = time.perf_counter()
         while self.__iterations < self.__maxIterations:
             sommet_courant = self.__selection()
             nouvel_enfant = self.__expansion(sommet_courant)
@@ -127,7 +127,7 @@ class MCTS:
                 break
         return self.__bestMove()
 
-    def play(self) -> tuple[int | None, int | None] :
+    def play(self) -> tuple[int, int] | tuple[None, None]:
         #joue le coup choisi par le mcts (comme Human, StupidBot et MinMax) pareil jsp si on garde ou on degage pour que vos bots
         if self.__game.isOver():
             return None, None

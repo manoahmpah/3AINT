@@ -7,18 +7,18 @@ from aint3.minMax import MinMax
 
 
 @pytest.fixture
-def game():
+def game() -> ManicMinelayers:
     return ManicMinelayers(5, 10)
 
 
 @pytest.fixture
-def placedGame(game):
+def placedGame(game: ManicMinelayers) -> ManicMinelayers:
     game.put(0, 0)
     game.put(3, 9)
     return game
 
 
-def test_put(game):
+def test_put(game: ManicMinelayers) -> None:
     # REGLE 1 : le premier joueur dépose son pion où il veut sur la première colonne.
     game.put(0, 1)
     assert game.getBoard[0][1] == 0
@@ -41,7 +41,7 @@ def test_put(game):
     assert game.getNPlayers == 2
     assert game.getPlayerToPlay == 1
     # ==============================================================================
-def test_move(placedGame):
+def test_move(placedGame: ManicMinelayers) -> None:
     game = placedGame
     game.move(1, 0)
     assert game.getBoard[1][0] == 0
@@ -60,7 +60,7 @@ def test_move(placedGame):
     assert game.getPlayerToPlay == 1
 
 
-def test_copy_is_independent(placedGame):
+def test_copy_is_independent(placedGame: ManicMinelayers) -> None:
     clone = placedGame.copy()
     clone.play(2, 1)
     assert placedGame.getBoard[0][0] == 1
@@ -69,7 +69,7 @@ def test_copy_is_independent(placedGame):
     assert placedGame.getPlayerToPlay == 1
 
 
-def test_copy_has_all_attributes(placedGame):
+def test_copy_has_all_attributes(placedGame: ManicMinelayers) -> None:
     clone = placedGame.copy()
     assert vars(clone) == vars(placedGame)
     for name, value in vars(placedGame).items():
@@ -77,7 +77,7 @@ def test_copy_has_all_attributes(placedGame):
             assert vars(clone)[name] is not value
 
 
-def test_random_games_end_with_a_result():
+def test_random_games_end_with_a_result() -> None:
     for _ in range(50):
         game = ManicMinelayers(5, 10)
         while not game.isOver():
@@ -85,12 +85,12 @@ def test_random_games_end_with_a_result():
         assert game.getWinner() in (0, 1, 2)
 
 
-def test_minmax_returns_legal_move(placedGame):
+def test_minmax_returns_legal_move(placedGame: ManicMinelayers) -> None:
     coup = MinMax(placedGame, 1, profondeurMax=3).meilleurCoup()
     assert coup in placedGame.getLegalMoves()
 
 
-def test_board_and_positions_are_encapsulated(placedGame):
+def test_board_and_positions_are_encapsulated(placedGame: ManicMinelayers) -> None:
     plateau = placedGame.getBoard
     plateau[0][0] = 3
     positions = placedGame.getPositions

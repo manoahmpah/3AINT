@@ -6,9 +6,12 @@ from aint3.stupidBot import StupidBot
 import pygame
 
 
+Joueur = Humain | MCTS | MinMax | StupidBot
+
+
 class Game:
     def __init__(self, player1: str, player2: str, m: int = 5, n: int = 10) -> None:
-        self.__game = ManicMinelayersGUI(m, n)
+        self.__game: ManicMinelayersGUI = ManicMinelayersGUI(m, n)
         
         self.__possiblesPlayersTypes = {
             "humain": lambda joueur: Humain(self.__game.getGame),
@@ -17,22 +20,23 @@ class Game:
             "stupidbot": lambda joueur: StupidBot(self.__game.getGame),
         }
         
-        self.__player1 = self.__possiblesPlayersTypes[player1.lower()](1)
-        self.__player2 = self.__possiblesPlayersTypes[player2.lower()](2)
+        self.__player1: Joueur = self.__possiblesPlayersTypes[player1.lower()](1)
+        self.__player2: Joueur = self.__possiblesPlayersTypes[player2.lower()](2)
         self.__playerToPlay: int = 1
-        self.__player = self.__player1
+        self.__player: Joueur = self.__player1
         
     def __checkIfGameIsOver(self) -> bool:
         return self.__game.getGame.isOver()
     
-    def __changeCurrentPlayer(self):
+    def __changeCurrentPlayer(self) -> Joueur:
         self.__playerToPlay = self.__game.getGame.getPlayerToPlay
         return (self.__player1, self.__player2)[self.__playerToPlay - 1]
     
-    def run(self):
-        running = True
-        quitted = False
-        x, y = None, None
+    def run(self) -> None:
+        running: bool = True
+        quitted: bool = False
+        x: int | None = None
+        y: int | None = None
         while running:
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:

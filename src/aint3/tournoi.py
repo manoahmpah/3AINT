@@ -1,3 +1,4 @@
+from aint3.manicMinelayers import ManicMinelayers
 from aint3.manicMinelayersGUI import ManicMinelayersGUI
 from aint3.MCTS import MCTS
 from aint3.minMax import MinMax
@@ -18,13 +19,13 @@ class Tournoi:
     def setNbParties(self, nbParties: int) -> None:
         self.__nbParties = nbParties
 
-    def run(self):
+    def run(self) -> dict[str, dict[str, int]]:
         fabricants = {
             "minMax": lambda joueur, jeu: MinMax(jeu, joueur),
             "MCTS": lambda joueur, jeu: MCTS(jeu),
             "stupideBot": lambda joueur, jeu: StupidBot(jeu),
         }
-        stats = {nom: {"victoires": 0, "defaites": 0, "nulles": 0,
+        stats: dict[str, dict[str, int]] = {nom: {"victoires": 0, "defaites": 0, "nulles": 0,
                    "victoires_en_commencant": 0,
                    "defaites_en_commencant": 0,
                    "nulles_en_commencant": 0,
@@ -33,17 +34,19 @@ class Tournoi:
                    "nulles_sans_commencer": 0}
                  for nom in fabricants}
 
-        def obtenir_coup(joueur, jeu):
+        def obtenir_coup(joueur, jeu: ManicMinelayers) -> tuple[int, int] | None:
             coups = jeu.getLegalMoves()
             if not coups:
                 return None
             if isinstance(joueur, MinMax):
-                coup = joueur.meilleurCoup()
+                x, y = joueur.meilleurCoup()
             elif isinstance(joueur, MCTS):
-                coup = joueur.play()
+                x, y = joueur.play()
             else:
-                coup = joueur.getPos
-            return tuple(coup) if tuple(coup) in coups else coups[0]
+                x, y = joueur.getPos
+            if x is None or y is None or (x, y) not in coups:
+                return coups[0]
+            return (x, y)
 
         noms = list(fabricants)
         for indice, nom_a in enumerate(noms):
@@ -52,7 +55,7 @@ class Tournoi:
                     self.__game = ManicMinelayersGUI()
                     jeu = self.__game.getGame
                     ordre = (nom_a, nom_b) if partie % 2 == 0 else (nom_b, nom_a)
-                    joueurs = [fabricants[ordre[0]](1, jeu), fabricants[ordre[1]](2, jeu)]
+                    joueurs: list = [fabricants[ordre[0]](1, jeu), fabricants[ordre[1]](2, jeu)]
 
                     while not jeu.isOver():
                         for evenement in pygame.event.get():

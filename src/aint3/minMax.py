@@ -39,8 +39,8 @@ class MinMax:
 
     def __distances(self, jeu: ManicMinelayers, depart: tuple[int, int]) -> dict[tuple[int, int], int]:
         plateau, m, n = jeu.getBoard, jeu.getM, jeu.getN
-        dist = {depart: 0}
-        file = deque([depart])
+        dist: dict[tuple[int, int], int] = {depart: 0}
+        file: deque[tuple[int, int]] = deque([depart])
         while file:
             x, y = file.popleft()
             for dX, dY in SAUTS:
@@ -60,7 +60,7 @@ class MinMax:
         posAdv = (xAdv, yAdv)
         dMoi = self.__distances(jeu, posMoi)#ca degage
         dAdv = self.__distances(jeu, posAdv)#ca aussi on degage
-        score = 0
+        score: int = 0
         for case in (dMoi.keys() | dAdv.keys()) - {posMoi, posAdv}:
             a, b = dMoi.get(case, math.inf), dAdv.get(case, math.inf)
             if a < b: score += 1
@@ -106,7 +106,7 @@ class MinMax:
                     return valeurMini, coupMini
             return valeurMini, coupMini
 
-    def meilleurCoup(self) -> tuple[int | None, int | None]:
+    def meilleurCoup(self) -> tuple[int, int] | tuple[None, None]:
         if self.__jeu.isOver(): return None, None
         _, coup = self.__minMax(self.__jeu, self.__profondeurMax, -math.inf, math.inf)
         return coup if coup is not None else (None, None)
@@ -126,13 +126,13 @@ class MinMax:
         return self.__typeHeuristique
 
     # == Setter == #
-    def setJeu(self, newJeu: ManicMinelayers):
+    def setJeu(self, newJeu: ManicMinelayers) -> None:
         self.__jeu = newJeu
-    def setJoueur(self, newJoueur: int):
+    def setJoueur(self, newJoueur: int) -> None:
         self.__joueur = newJoueur
-    def setProfondeurMax(self, newProfondeurMax: int):
+    def setProfondeurMax(self, newProfondeurMax: int) -> None:
         self.__profondeurMax = newProfondeurMax
-    def setTypeHeuristique(self, newTypeHeuristique: str):
+    def setTypeHeuristique(self, newTypeHeuristique: str) -> None:
         if newTypeHeuristique not in self.HEURISTIQUES:
             raise ValueError(f"Heuristique inconnue : {newTypeHeuristique} (attendu : {self.HEURISTIQUES})")
         self.__typeHeuristique = newTypeHeuristique

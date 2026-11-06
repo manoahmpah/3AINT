@@ -20,21 +20,17 @@ class Glouton:
         self.__joueur: int              = joueur
         self.__k: float                 = k
 
-    # == Evaluation == #
     def __evaluer(self, jeu: ManicMinelayers) -> float:
-        # etude de la position presente : on regarde seulement le plateau obtenu apres notre coup
         moi = self.__joueur
         adv = (moi % 2) + 1
         gagnant = jeu.getWinner()
         if gagnant == moi: return self.VICTOIRE
         if gagnant == adv: return self.DEFAITE
         if gagnant == 0: return self.NUL
-        # plus on a de cases ou sauter et moins l'adversaire en a, mieux c'est
         return len(jeu.getMovesOf(moi)) - self.__k * len(jeu.getMovesOf(adv))
 
 
     def meilleurCoup(self) -> tuple[int, int] | tuple[None, None]:
-        #la on choisi le meilleur coup donc on simule tt les coups possibles et on prend celui qui a la meilleure "evaluation"
         coups = self.__game.getLegalMoves()
         if not coups: return None, None
         meilleurs, valeurMaxi = [], None
@@ -46,7 +42,6 @@ class Glouton:
                 meilleurs, valeurMaxi = [coup], valeur
             elif valeur == valeurMaxi:
                 meilleurs.append(coup)
-        # en cas d'egalite on tire au hasard pour ne pas toujours jouer la meme partie
         return random.choice(meilleurs)
 
     def jouer(self) -> bool:
@@ -71,7 +66,6 @@ class Glouton:
 
 
 if __name__ == "__main__":
-    #a degager pour tester le joueur glouton
 
     jeu = ManicMinelayers(5, 10)
     bots = {1: Glouton(jeu, 1), 2: Glouton(jeu, 2)}

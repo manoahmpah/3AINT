@@ -15,7 +15,6 @@ class ManicMinelayersGUI:
 
         self.__screen = pygame.display.set_mode(((100 * n), 100 * m))
         self.__clock = pygame.time.Clock()
-        # LMAO c'était chargé 60 fois par seconde avant, là c'est juste une fois
         self.__whiteKnight = pygame.transform.scale(whiteKnight.convert_alpha(), (100, 100))
         self.__blackKnight = pygame.transform.scale(blackKnight.convert_alpha(), (100, 100))
     def display(self):

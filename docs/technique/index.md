@@ -7,7 +7,7 @@ Cette partie décrit l'implémentation interne du projet : les **structures de d
 | [Structures de données](structures.md) | Représentation du plateau, des coups, des positions, de l'arbre MCTS et des statistiques du tournoi. |
 | [Classes — moteur](classes-moteur.md) | `ManicMinelayers`. |
 | [Classes — joueurs](classes-joueurs.md) | `Humain`, `StupidBot`, `Glouton`, `MinMax`, `MCTS`, `Sommet`. |
-| [Classes — interface et orchestration](classes-interface.md) | `home`, `Game`, `ManicMinelayersGUI`, `Tournoi`. |
+| [Classes — interface et orchestration](classes-interface.md) | `Home`, `Game`, `ManicMinelayersGUI`, `Tournoi`. |
 | [Algorithmes](algorithmes.md) | Génération des coups, détection de fin, MinMax alpha-bêta, MCTS, tournoi. |
 | [Heuristiques](heuristiques.md) | Utilité, mobilité, territoire, mixte : définitions, justification et coût. |
 | [2.7 — Joueur glouton](glouton.md) | Principe, pseudo-code, exemple déroulé, complexité, expériences et limites. |

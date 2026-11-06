@@ -1,16 +1,15 @@
 import copy
 
 class ManicMinelayers:
-    # == private method == # 
     def __init__(self, m: int = 5, n: int = 10):
         if m <= 0 or n <= 0:
             raise ValueError("Les dimensions du plateau doivent être positives")
         self.__board: list[list[int]]                           = [[0 for _ in range(n)] for _ in range(m)]
-        self.__playerToPlay: int                                = 1 # Le joueur qui doit jouer (soit 1 soit 2)
-        self.__nPlayers: int                                    = 0 # nombre de joueur.euse.s sur le __board actuellement
-        self.__m: int                                           = m # nombre de ligne
-        self.__n: int                                           = n # nombre de column
-        self.__positions: list[tuple[int | None, int | None]]   = [(None, None), (None, None)] # Traker des positions de chaque joueurs
+        self.__playerToPlay: int                                = 1
+        self.__nPlayers: int                                    = 0
+        self.__m: int                                           = m
+        self.__n: int                                           = n
+        self.__positions: list[tuple[int | None, int | None]]   = [(None, None), (None, None)]
     def __str__(self) -> str:
         symbols = {0: " ", 1: "x", 2: "o", 3: "/"}
         board = ""
@@ -45,7 +44,6 @@ class ManicMinelayers:
         return len(self.__movesOf(player)) > 0
 
 
-    # == public method == # 
     def put(self, i:int, j:int) -> tuple[bool, str]:
         col = 0 if self.__nPlayers == 0 else self.__n - 1
         if self.__nPlayers >= 2 or j != col or not 0 <= i < self.__m or self.__board[i][j] != 0:
@@ -97,7 +95,6 @@ class ManicMinelayers:
         ]
 
     def getMovesOf(self, player:int) -> list[tuple[int, int]]:
-        # Coups licites d'un joueur donné (utile aux heuristiques pour evaluer l'adversaire)
         return self.__movesOf(player)
 
     def play(self, i: int, j: int) -> bool:
@@ -107,7 +104,6 @@ class ManicMinelayers:
 
     
     def getWinner(self) -> int | None:
-        # None : partie en cours, 0 : match nul, 1 ou 2 : gagnant
         if self.__nPlayers < 2: return None
         current = self.__playerToPlay
         other = (current%2) + 1
@@ -126,7 +122,6 @@ class ManicMinelayers:
         new.__positions = list(self.__positions)
         return new
 
-    # == Getter == #
     @property
     def getBoard(self):
         return copy.deepcopy(self.__board)

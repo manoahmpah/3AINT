@@ -25,7 +25,6 @@ class MCTS:
         self.__root: Sommet | None        = None
         self.__iterations: int              = 0
 
-    # == Getter == #
     @property
     def getGame(self) -> ManicMinelayers:
         return self.__game
@@ -42,7 +41,6 @@ class MCTS:
     def getIterations(self) -> int:
         return self.__iterations
 
-    # == Setter == #
     def setGame(self, game: ManicMinelayers) -> None:
         self.__game = game
 
@@ -55,10 +53,7 @@ class MCTS:
     def setMaxTime(self, maxTime: float | None) -> None:
         self.__maxTime = maxTime
 
-    # == Etapes du MCTS == #
     def __selection(self) -> Sommet:
-        #on part de la racine et on descend tant que le sommet est completement deploye (en tt cas ce que j'ai compris du cours)
-        #en choisissant a chaque fois l enfant avec le meilleur score UCT 
         sommet_courant = self.__root
         if sommet_courant is None:
             raise RuntimeError("La racine ne peut pas etre None / n'est pas initialisee")
@@ -67,8 +62,6 @@ class MCTS:
         return sommet_courant
 
     def __expansion(self, sommet_courant: Sommet) -> Sommet:
-        #ajoute un enfant au sommet selectionne et le retourne
-        #si la partie est deja finie on ne peut rien ajouter, on retourne le sommet lui meme (pareil c'est ce que j'ai compris du cours mais j'avais demande a claude de me reexpliquer)
         if sommet_courant.isFinished():
             return sommet_courant
         return sommet_courant.deploy()
@@ -96,17 +89,12 @@ class MCTS:
 
 
     def __backpropagation(self, sommet_courant: Sommet, resultat: int) -> None:
-        #met a jour les statistiques des sommets depuis celui ajoute lors de l etape d expansion jusqu a la racine
-        #chaque sommet compte les victoires du joueur qui a joue le coup pour y arriver
-        #(comme ca dans la selection chaque joueur choisit le coup qui est bon pour lui)
-        #pareil ca marche donc j'ai pas toucher de la version du cours
         sommet: Sommet | None = sommet_courant
         while sommet is not None:
             sommet.updateStatistics(resultat)
             sommet = sommet.getParent()
 
     def __bestMove(self) -> tuple[int, int]:
-        #on prend l enfant le plus visite
         if self.__root is None:
             raise RuntimeError("La racine ne peut pas n'etre pas initialisee / etre None")
         meilleur_enfant = max(self.__root.getChildrens(), key=lambda enfant: enfant.getN())
@@ -116,7 +104,6 @@ class MCTS:
         return coup
 
     def __mcts(self) -> tuple[int, int]:
-        #ba il lance tt quoi , vous etes pas idiots vous savez ce que ca fait
         self.__root = Sommet(self.__game.copy())
         self.__iterations = 0
         debut = time.perf_counter()
@@ -126,13 +113,11 @@ class MCTS:
             resultat = self.__simulation(nouvel_enfant)
             self.__backpropagation(nouvel_enfant, resultat)
             self.__iterations += 1
-            #le test du temps est fait apres l iteration pour que la racine ait toujours au moins un enfant
             if self.__maxTime is not None and time.perf_counter() - debut >= self.__maxTime:
                 break
         return self.__bestMove()
 
     def play(self) -> tuple[int | None, int | None] :
-        #joue le coup choisi par le mcts (comme Human, StupidBot et MinMax) pareil jsp si on garde ou on degage pour que vos bots
         if self.__game.isOver():
             return None, None
         coup = self.__mcts()

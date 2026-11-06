@@ -17,7 +17,7 @@ class MinMax:
     def __init__(self, jeu: ManicMinelayers, joueur: int, profondeurMax: int = 6, typeHeuristique: str = "mixte", poidsMobilite: float = 1, poidsTerritoire: float = 2, k: float = 2):
         if typeHeuristique not in self.HEURISTIQUES:
             raise ValueError(f"Heuristique inconnue : {typeHeuristique} (attendu : {self.HEURISTIQUES})")
-        self.__game: ManicMinelayers    = jeu # partie reelle, jamais modifiee par la recherche (on travaille sur des copies)
+        self.__game: ManicMinelayers    = jeu
         self.__joueur: int              = joueur
         self.__typeHeuristique: str     = typeHeuristique
         self.__profondeurMax: int       = profondeurMax
@@ -25,7 +25,6 @@ class MinMax:
         self.__poidsTerritoire: float   = poidsTerritoire
         self.__k: float                 = k
 
-    # == Evaluation == #
     def __utilite(self, jeu: ManicMinelayers, profondeur: int = 0) -> int:
         gagnant = jeu.getWinner()
         if gagnant == self.__joueur: return self.VICTOIRE + profondeur
@@ -58,8 +57,8 @@ class MinMax:
         if xMoi is None or yMoi is None or xAdv is None or yAdv is None: return 0
         posMoi = (xMoi, yMoi)
         posAdv = (xAdv, yAdv)
-        dMoi = self.__distances(jeu, posMoi)#ca degage
-        dAdv = self.__distances(jeu, posAdv)#ca aussi on degage
+        dMoi = self.__distances(jeu, posMoi)
+        dAdv = self.__distances(jeu, posAdv)
         score = 0
         for case in (dMoi.keys() | dAdv.keys()) - {posMoi, posAdv}:
             a, b = dMoi.get(case, math.inf), dAdv.get(case, math.inf)
@@ -72,7 +71,6 @@ class MinMax:
         if self.__typeHeuristique == "territoire": return self.__territory(jeu)
         return self.__poidsMobilite * self.__mobilite(jeu) + self.__poidsTerritoire * self.__territory(jeu)
 
-    # == Recherche == #
     def __minMax(self, jeu: ManicMinelayers, profondeur: int, alpha: float, beta: float) -> tuple[float, tuple[int, int] | None]:
         if jeu.isOver():
             return self.__utilite(jeu, profondeur), None
@@ -111,7 +109,6 @@ class MinMax:
         _, coup = self.__minMax(self.__game.copy(), self.__profondeurMax, -math.inf, math.inf)
         return coup if coup is not None else (None, None)
 
-    # == Getter == #
     @property
     def getGame(self) -> ManicMinelayers:
         return self.__game
@@ -125,7 +122,6 @@ class MinMax:
     def getTypeHeuristique(self) -> str:
         return self.__typeHeuristique
 
-    # == Setter == #
     def setGame(self, newGame: ManicMinelayers):
         self.__game = newGame
     def setJoueur(self, newJoueur: int):

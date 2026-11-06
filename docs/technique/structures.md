@@ -107,15 +107,30 @@ fabricants = {
 
 Le dictionnaire permet de choisir un joueur à partir d'une chaîne (menu, tournoi) sans série de `if`, et la lambda retarde la création jusqu'au moment où l'on connaît le numéro du joueur et la partie.
 
-## Statistiques du tournoi : dictionnaire de dictionnaires
+## Statistiques du tournoi
+
+**Par couple** : une liste de dictionnaires, un par couple (A, B), dans l'ordre où ils sont joués :
 
 ```python
-stats: dict[str, dict[str, int]] = {
-    "glouton": {"victoires": 0, "defaites": 0, "nulles": 0,
-                "victoires_en_commencant": 0, "defaites_en_commencant": 0, "nulles_en_commencant": 0,
-                "victoires_sans_commencer": 0, "defaites_sans_commencer": 0, "nulles_sans_commencer": 0},
+statsParPaire: list[dict] = [
+    {"ia_a": "MCTS", "ia_b": "StupidBot", "parties": 100,
+     "victoires_a": 0, "victoires_b": 0, "nuls": 0,
+     "parties_a_commence": 0, "parties_b_commence": 0,
+     "victoires_a_en_commencant": 0, "victoires_b_en_commencant": 0,
+     "victoires_premier_joueur": 0, "victoires_second_joueur": 0},
+    ...
+]
+```
+
+**Par IA** : un dictionnaire de dictionnaires :
+
+```python
+statsParIA: dict[str, dict[str, int]] = {
+    "Glouton": {"parties": 0, "victoires": 0, "defaites": 0, "nuls": 0,
+                "victoires_en_commencant": 0, "defaites_en_commencant": 0, "nuls_en_commencant": 0,
+                "victoires_sans_commencer": 0, "defaites_sans_commencer": 0, "nuls_sans_commencer": 0},
     ...
 }
 ```
 
-Une entrée par IA ; chaque compteur est incrémenté en O(1) à la fin de chaque partie.
+Chaque compteur est incrémenté en O(1) à la fin de chaque partie. Ces structures ne contiennent que des chaînes et des entiers : elles s'écrivent directement en JSON avec `json.dump`.

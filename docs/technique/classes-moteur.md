@@ -44,8 +44,8 @@ Représente une partie : le plateau, les pions, le joueur dont c'est le tour, et
 
 `getBoard`, `getPlayerToPlay`, `getNPlayers`, `getM`, `getN`, `getPositions` renvoient l'attribut correspondant. Ce sont des `@property` : on les lit sans parenthèses (`jeu.getPlayerToPlay`).
 
-!!! warning "Référence, pas copie"
-    `getBoard` et `getPositions` renvoient la liste interne elle-même. Les IA ne doivent que **lire** ces valeurs ; pour simuler un coup, elles passent par `copy()`.
+!!! note "Copie, pas référence"
+    `getBoard` et `getPositions` renvoient une **copie profonde** (`copy.deepcopy`) des listes internes. Modifier la valeur renvoyée ne change donc pas la partie : seules `put`, `move` et `play` peuvent modifier le plateau, ce qui garantit l'encapsulation. Contrepartie : chaque appel coûte **O(m·n)**, il vaut mieux lire `getBoard` une fois et garder le résultat dans une variable locale.
 
 ### Détail de `copy()`
 

@@ -8,20 +8,23 @@ import pygame
 
 class Tournoi:
     def __init__(self, nbParties: int = 10, m: int = 5, n: int = 10):
-        self.nbParties = nbParties
-        self.m = m
-        self.n = n
+        self.__nbParties = nbParties
+        self.__m = m
+        self.__n = n
+        self.__game = ManicMinelayersGUI(self.__m, self.__n)
 
     def run(self):
         fabricants = {
         "MCTS": lambda joueur, jeu: MCTS(jeu),
         "stupideBot": lambda joueur, jeu: StupidBot(jeu),
-        "glouton": lambda joueur, jeu: Glouton(joueur),
+        "glouton": lambda joueur, jeu: Glouton(jeu, joueur),
         "minMax_mobilite": lambda joueur, jeu: MinMax(
+            jeu,
             joueur,
             typeHeuristique="mobilite"
         ),
         "minMax_territoire": lambda joueur, jeu: MinMax(
+            jeu,
             joueur,
             typeHeuristique="territoire"
         ),
@@ -40,11 +43,11 @@ class Tournoi:
             if not coups:
                 return None
             if isinstance(joueur, MinMax):
-                coup = joueur.meilleurCoup(jeu)
+                coup = joueur.meilleurCoup()
             elif isinstance(joueur, MCTS):
                 coup = joueur.play()
             elif isinstance(joueur, Glouton):
-                coup = joueur.meilleurCoup(jeu)
+                coup = joueur.meilleurCoup()
             else:
                 coup = joueur.getPos
             coup_tuple = tuple(coup)
@@ -57,14 +60,15 @@ class Tournoi:
         noms = list(fabricants)
         for indice, nom_a in enumerate(noms):
             for nom_b in noms[indice + 1:]:
-                for partie in range(self.nbParties):
+                for partie in range(self.__nbParties):
                     afficher = partie == 0
 
                     if afficher:
-                        self.game = ManicMinelayersGUI(self.m, self.n)
-                        jeu = self.game.getGame
+                        # nouvelle partie affichee pour chaque paire, sinon on reprendrait une partie deja finie
+                        self.__game = ManicMinelayersGUI(self.__m, self.__n)
+                        jeu = self.__game.getGame
                     else:
-                        jeu = ManicMinelayers(self.m, self.n)
+                        jeu = ManicMinelayers(self.__m, self.__n)
 
                     ordre = (nom_a, nom_b) if partie % 2 == 0 else (nom_b, nom_a)
                     joueurs = [fabricants[ordre[0]](1, jeu), fabricants[ordre[1]](2, jeu)]
@@ -83,9 +87,9 @@ class Tournoi:
                         jeu.play(*coup)
 
                         if afficher:
-                            self.game.display()
+                            self.__game.display()
                             pygame.display.update()
-                            self.game.clock.tick(60)
+                            self.__game.getClock.tick(60)
 
                     gagnant = jeu.getWinner()
                     if gagnant in (1, 2):
@@ -150,6 +154,6 @@ class Tournoi:
             for evenement in pygame.event.get():
                 if evenement.type == pygame.QUIT:
                     attente = False
-            self.game.clock.tick(30)
+            self.__game.getClock.tick(30)
 
         return stats

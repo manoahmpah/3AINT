@@ -11,25 +11,32 @@ class ManicMinelayersGUI:
         whiteKnight = pygame.image.load(os.path.join(IMAGES_DIR, 'wn.png'))
         blackKnight = pygame.image.load(os.path.join(IMAGES_DIR, 'bn.png'))
         pygame.display.set_icon(whiteKnight)
-        self.game = ManicMinelayers(m, n)
+        self.__game = ManicMinelayers(m, n)
 
-        self.screen = pygame.display.set_mode(((100 * n), 100 * m))
-        self.clock = pygame.time.Clock()
+        self.__screen = pygame.display.set_mode(((100 * n), 100 * m))
+        self.__clock = pygame.time.Clock()
         # LMAO c'était chargé 60 fois par seconde avant, là c'est juste une fois
-        self.whiteKnight = pygame.transform.scale(whiteKnight.convert_alpha(), (100, 100))
-        self.blackKnight = pygame.transform.scale(blackKnight.convert_alpha(), (100, 100))
+        self.__whiteKnight = pygame.transform.scale(whiteKnight.convert_alpha(), (100, 100))
+        self.__blackKnight = pygame.transform.scale(blackKnight.convert_alpha(), (100, 100))
     def display(self):
-        self.screen.fill((48, 46, 43))
+        self.__screen.fill((48, 46, 43))
         COLOR = [(235, 236, 208), (119, 149, 86)]
 
-        for i in range(self.game.getM):
-            for j in range(self.game.getN):
-                pygame.draw.rect(self.screen, COLOR[(i + j) % 2], (100*j, 100*i, 100, 100))
+        for i in range(self.__game.getM):
+            for j in range(self.__game.getN):
+                pygame.draw.rect(self.__screen, COLOR[(i + j) % 2], (100*j, 100*i, 100, 100))
 
-                if self.game.getBoard[i][j] == 1: self.screen.blit(self.blackKnight, (100*j, 100*i))
-                elif self.game.getBoard[i][j] == 2: self.screen.blit(self.whiteKnight, (100*j, 100*i))
-                elif self.game.getBoard[i][j] == 3: pygame.draw.rect(self.screen, (235, 97, 80), (100*j, 100*i, 100, 100))
+                eltBoard = self.__game.getBoard[i][j]
+                if eltBoard == 1: self.__screen.blit(self.__blackKnight, (100*j, 100*i))
+                elif eltBoard == 2: self.__screen.blit(self.__whiteKnight, (100*j, 100*i))
+                elif eltBoard == 3: pygame.draw.rect(self.__screen, (235, 97, 80), (100*j, 100*i, 100, 100))
 
     @property
     def getGame(self):
-        return self.game
+        return self.__game
+    @property
+    def getScreen(self):
+        return self.__screen
+    @property
+    def getClock(self):
+        return self.__clock

@@ -99,7 +99,7 @@ L'arbre est reconstruit **à chaque coup** (nouvelle racine dans `__mcts`), il n
 
 ```python
 fabricants = {
-    "glouton": lambda joueur, jeu: Glouton(joueur),
+    "glouton": lambda joueur, jeu: Glouton(jeu, joueur),
     "MCTS":    lambda joueur, jeu: MCTS(jeu),
     ...
 }

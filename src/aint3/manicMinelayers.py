@@ -1,6 +1,10 @@
+import copy
+
 class ManicMinelayers:
     # == private method == # 
-    def __init__(self, m:int , n:int):
+    def __init__(self, m: int = 5, n: int = 10):
+        if m <= 0 or n <= 0:
+            raise ValueError("Les dimensions du plateau doivent être positives")
         self.__board: list[list[int]]                           = [[0 for _ in range(n)] for _ in range(m)]
         self.__playerToPlay: int                                = 1 # Le joueur qui doit jouer (soit 1 soit 2)
         self.__nPlayers: int                                    = 0 # nombre de joueur.euse.s sur le __board actuellement
@@ -125,7 +129,7 @@ class ManicMinelayers:
     # == Getter == #
     @property
     def getBoard(self):
-        return self.__board
+        return copy.deepcopy(self.__board)
     @property
     def getPlayerToPlay(self):
         return self.__playerToPlay
@@ -140,7 +144,7 @@ class ManicMinelayers:
         return self.__n
     @property
     def getPositions(self):
-        return self.__positions
+        return copy.deepcopy(self.__positions)
 
 if __name__ == "__main__":
     manicMinelayers = ManicMinelayers(5, 10)

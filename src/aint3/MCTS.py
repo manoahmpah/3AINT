@@ -14,6 +14,10 @@ class MCTS:
     - temperature     : constante d'exploration c de la formule UCT
     """
     def __init__(self, jeu: ManicMinelayers, iterations_max: int = 1000, temperature: float = 1.4, temps_max: float | None = None):
+        if iterations_max <= 0:
+            raise ValueError("iterations_max doit être strictement positif")
+        if temps_max is not None and temps_max <= 0:
+            raise ValueError("temps_max doit être positif ou None")
         self.__game: ManicMinelayers         = jeu
         self.__maxIterations: int          = iterations_max
         self.__temperature: float           = temperature

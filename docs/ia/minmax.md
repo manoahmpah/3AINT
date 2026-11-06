@@ -39,6 +39,7 @@ Choisies avec le paramètre `typeHeuristique` :
 
 | Paramètre | Défaut | Rôle |
 |---|---|---|
+| `jeu` | — | Partie en cours (instance de `ManicMinelayers`) |
 | `joueur` | — | Numéro du joueur (1 ou 2) |
 | `profondeurMax` | `6` | Profondeur de recherche |
 | `typeHeuristique` | `"mixte"` | `"mobilite"`, `"territoire"` ou `"mixte"` |
@@ -53,7 +54,7 @@ from aint3.manicMinelayers import ManicMinelayers
 from aint3.minMax import MinMax
 
 jeu = ManicMinelayers(5, 10)
-ia = MinMax(joueur=1, profondeurMax=4, typeHeuristique="territoire")
-i, j = ia.meilleurCoup(jeu)
+ia = MinMax(jeu, joueur=1, profondeurMax=4, typeHeuristique="territoire")
+i, j = ia.meilleurCoup()
 jeu.play(i, j)
 ```

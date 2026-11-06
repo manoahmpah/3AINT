@@ -6,7 +6,7 @@
 
 | Attribut | Type | Description |
 |---|---|---|
-| `game` | `Game \| None` | partie lancée depuis le menu |
+| `__game` | `Game \| None` | partie lancée depuis le menu |
 
 | Méthode | Description |
 |---|---|
@@ -23,18 +23,18 @@ Variables locales importantes de `run()` : `players` (noms des joueurs proposés
 
 | Attribut | Type | Description |
 |---|---|---|
-| `game` | `ManicMinelayersGUI` | fenêtre et partie |
-| `possiblesPlayersTypes` | `dict[str, lambda]` | fabrique : nom → constructeur du joueur |
-| `player1`, `player2` | joueur | instances créées depuis les noms |
-| `playerToPlay` | `int` | numéro du joueur courant |
-| `player` | joueur | instance du joueur courant |
+| `__game` | `ManicMinelayersGUI` | fenêtre et partie |
+| `__possiblesPlayersTypes` | `dict[str, lambda]` | fabrique : nom → constructeur du joueur (chaque joueur reçoit la partie) |
+| `__player1`, `__player2` | joueur | instances créées depuis les noms |
+| `__playerToPlay` | `int` | numéro du joueur courant |
+| `__player` | joueur | instance du joueur courant |
 
 | Méthode | Description |
 |---|---|
 | `__init__(player1, player2, m=5, n=10)` | crée la fenêtre et les deux joueurs (noms insensibles à la casse) |
 | `checkIfGameIsOver()` | délègue à `ManicMinelayers.isOver()` |
 | `changeCurrentPlayer()` | relit le joueur courant dans la partie et renvoie l'instance correspondante |
-| `run()` | boucle de jeu à 60 images/s : lit les clics pour un `Humain`, interroge l'IA sinon, joue le coup s'il est valide, change de joueur, redessine. En fin de partie, affiche un panneau « PARTIE TERMINÉE » avec le résultat ; **Échap** ou la fermeture de la fenêtre quittent. |
+| `run()` | boucle de jeu à 60 images/s : appelle `Humain.getMove()` à chaque clic, interroge l'IA sinon, joue le coup s'il est valide, change de joueur, redessine. En fin de partie, affiche un panneau « PARTIE TERMINÉE » avec le résultat ; **Échap** ou la fermeture de la fenêtre quittent. |
 
 ---
 
@@ -44,16 +44,16 @@ Variables locales importantes de `run()` : `players` (noms des joueurs proposés
 
 | Attribut | Type | Description |
 |---|---|---|
-| `game` | `ManicMinelayers` | partie affichée |
-| `screen` | `pygame.Surface` | fenêtre de `100·n × 100·m` pixels (une case = 100 px) |
-| `clock` | `pygame.time.Clock` | régulation de la fréquence d'affichage |
-| `whiteKnight`, `blackKnight` | `pygame.Surface` | images des cavaliers, chargées et redimensionnées **une seule fois** à la construction |
+| `__game` | `ManicMinelayers` | partie affichée |
+| `__screen` | `pygame.Surface` | fenêtre de `100·n × 100·m` pixels (une case = 100 px) |
+| `__clock` | `pygame.time.Clock` | régulation de la fréquence d'affichage |
+| `__whiteKnight`, `__blackKnight` | `pygame.Surface` | images des cavaliers, chargées et redimensionnées **une seule fois** à la construction |
 
 | Méthode | Description |
 |---|---|
 | `__init__(m=5, n=10)` | initialise pygame, la fenêtre, les images et une nouvelle partie |
 | `display()` | dessine un damier, le cavalier noir (joueur 1), le blanc (joueur 2) et les obstacles en rouge |
-| `getGame` *(propriété)* | renvoie la partie |
+| `getGame`, `getScreen`, `getClock` *(propriétés)* | renvoient la partie, la fenêtre et l'horloge |
 
 ---
 
@@ -63,9 +63,9 @@ Variables locales importantes de `run()` : `players` (noms des joueurs proposés
 
 | Attribut | Type | Défaut | Description |
 |---|---|---|---|
-| `nbParties` | `int` | `10` | parties par confrontation |
-| `m`, `n` | `int` | `5`, `10` | taille du plateau |
-| `game` | `ManicMinelayersGUI` | — | fenêtre de la partie affichée (créée pendant `run`) |
+| `__nbParties` | `int` | `10` | parties par confrontation |
+| `__m`, `__n` | `int` | `5`, `10` | taille du plateau |
+| `__game` | `ManicMinelayersGUI` | — | fenêtre de la partie affichée (recréée pour la première partie de chaque paire) |
 
 | Méthode | Description |
 |---|---|

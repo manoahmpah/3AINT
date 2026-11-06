@@ -4,13 +4,13 @@ from aint3.tournoi import Tournoi
 import os
 IMAGES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'images')
 
-class home :
+class Home :
     def __init__(self):
         #ici on affiche 2 bouttons pour que le user choisice entre le mode de 1v1 ou le mode de tournoi entre toutes les IA
         #il va aussi choisir la taille m et n du plateau de jeu
-        self.game: Game | None = None
+        self.__game: Game | None = None
 
-
+    
     def run(self):
         pygame.init()
         whiteKnight = pygame.image.load(os.path.join(IMAGES_DIR, 'wn.png'))
@@ -91,8 +91,8 @@ class home :
                                 first = players[selected_players[0]]
                                 second = players[selected_players[1]]
                                 notice = f"Partie : {first} contre {second}"
-                                self.game = Game(first, second, m, n)
-                                self.game.run()
+                                self.__game = Game(first, second, m, n)
+                                self.__game.run()
 
                                 running = False
                         elif pygame.Rect(25, 520, 150, 45).collidepoint(x, y):
@@ -158,4 +158,4 @@ class home :
         screen.blit(label, label.get_rect(center=rect.center))
 
 def main():
-    home().run()
+    Home().run()

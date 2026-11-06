@@ -22,6 +22,7 @@ Le joueur glouton choisit le coup qui donne **la meilleure position juste après
 
 | Paramètre | Défaut | Rôle |
 |---|---|---|
+| `jeu` | — | Partie en cours (instance de `ManicMinelayers`) |
 | `joueur` | — | Numéro du joueur (1 ou 2) |
 | `k` | `1` | Poids de la mobilité adverse |
 
@@ -32,9 +33,9 @@ from aint3.manicMinelayers import ManicMinelayers
 from aint3.glouton import Glouton
 
 jeu = ManicMinelayers(5, 10)
-bots = {1: Glouton(1), 2: Glouton(2)}
+bots = {1: Glouton(jeu, 1), 2: Glouton(jeu, 2)}
 while not jeu.isOver():
-    bots[jeu.getPlayerToPlay].jouer(jeu)
+    bots[jeu.getPlayerToPlay].jouer()
 
 print(jeu)
 print("Gagnant :", jeu.getWinner())

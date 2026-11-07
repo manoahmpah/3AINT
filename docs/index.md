@@ -19,7 +19,7 @@ Les règles détaillées sont dans [Règles du jeu](regles.md).
 | Moteur de jeu | La classe [`ManicMinelayers`](reference/manicMinelayers.md) gère le plateau, les coups licites et la détection de fin de partie. |
 | Interface graphique | Un menu et un plateau en **pygame** pour jouer à la souris. |
 | IA | [Glouton](ia/glouton.md), [MinMax](ia/minmax.md) avec élagage alpha-bêta, [MCTS](ia/mcts.md) et un bot aléatoire. |
-| Tournoi | Un [mode tournoi](tournoi.md) où toutes les IA s'affrontent, avec les résultats affichés à l'écran. |
+| Tournoi | Un [mode tournoi](tournoi.md) où toutes les IA s'affrontent, avec des statistiques par couple d'IA et sur l'influence du premier joueur, affichées à l'écran et dans le terminal, et exportées en JSON. |
 
 ## Démarrage rapide
 

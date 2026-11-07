@@ -132,12 +132,14 @@ Chaque itération coûte O(profondeur de l'arbre + longueur d'une partie × m·n
 ## Tournoi
 
 ```text
-pour chaque paire (A, B) d'IA :
+pour chaque couple (A, B) d'IA :
     pour partie de 0 à nbParties-1 :
-        ordre ← (A, B) si partie paire, sinon (B, A)     # alternance du premier joueur
-        jouer la partie (affichée si partie = 0)
-        mettre à jour victoires / défaites / nuls, en distinguant « en commençant » et « sans commencer »
-afficher les scores et l'avantage du premier joueur
+        (premier, second) ← (A, B) si partie paire, sinon (B, A)    # alternance du premier joueur
+        gagnant ← jouer la partie (affichée avec pause entre les coups si partie = 0)
+        statistiques du couple : victoires de A / de B / nuls,
+                                 victoires du premier joueur / du second joueur
+        statistiques de A et de B : en commençant / sans commencer
+afficher les tableaux (terminal + écran), exporter en JSON
 ```
 
-Avec `k` IA, il y a `k(k-1)/2` confrontations, soit 10 pour les 5 IA et 100 parties avec `nbParties = 10`.
+Avec `k` IA, il y a `k(k-1)/2` couples, soit 15 pour les 6 IA et 1 500 parties avec `nbParties = 100`. Comme chaque IA d'un couple commence exactement la moitié des parties, comparer `victoires_premier_joueur` et `victoires_second_joueur` mesure l'influence du premier joueur indépendamment de la force des IA.

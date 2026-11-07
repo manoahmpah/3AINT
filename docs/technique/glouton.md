@@ -37,7 +37,7 @@ Le choix de cette mesure est justifié dans [Heuristiques — mobilité](heurist
 ## Pseudo-code
 
 ```text
-fonction getMove():
+fonction getMove():            # jeu = la partie mémorisée par le joueur
     coups ← jeu.getLegalMoves()
     si coups = [] : renvoyer (None, None)
     meilleurs ← [] ; valeurMax ← aucune
@@ -56,11 +56,11 @@ Code correspondant :
 
 ```python
 def getMove(self):
-    coups = self.__jeu.getLegalMoves()
+    coups = self.__game.getLegalMoves()
     if not coups: return None, None
     meilleurs, valeurMaxi = [], None
     for coup in coups:
-        jeuNouveau = self.__jeu.copy()
+        jeuNouveau = self.__game.copy()
         jeuNouveau.play(*coup)
         valeur = self.__evaluer(jeuNouveau)
         if valeurMaxi is None or valeur > valeurMaxi:

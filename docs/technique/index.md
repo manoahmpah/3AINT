@@ -17,5 +17,5 @@ Cette partie décrit l'implémentation interne du projet : les **structures de d
 - Un **joueur** est identifié par l'entier `1` ou `2`. L'adversaire de `p` est `(p % 2) + 1`.
 - Une **case** est un tuple `(i, j)` : `i` est la ligne (de `0` à `m-1`), `j` la colonne (de `0` à `n-1`).
 - Un **coup** est une case : la case où l'on pose le pion (placement) ou celle où l'on saute (déplacement).
-- Les attributs sont **privés** (préfixe `__`, renommés par Python en `_Classe__attribut`) et exposés par des accesseurs `getX` / `setX`. Dans `ManicMinelayers`, `MinMax` et `MCTS`, les accesseurs sont des **propriétés** : on écrit `jeu.getBoard` sans parenthèses.
+- Les attributs sont **privés** (préfixe `__`, renommés par Python en `_Classe__attribut`) et exposés par des accesseurs `getX` / `setX`. Dans `ManicMinelayers`, `ManicMinelayersGUI`, `MinMax`, `MCTS` et `Humain`, les accesseurs sont des **propriétés** : on écrit `jeu.getBoard` sans parenthèses.
 - Le résultat d'une partie suit toujours le même codage : `None` = en cours, `0` = nul, `1` / `2` = gagnant.

@@ -13,8 +13,8 @@ class Game:
         self.__game = ManicMinelayersGUI(m, n)
         
         self.__possiblesPlayersTypes = {
-        "humain": lambda joueur: Humain(self.__game.getGame),
-        "mcts": lambda joueur: MCTS(self.__game.getGame),
+        "humain": lambda _: Humain(self.__game.getGame),
+        "mcts": lambda _: MCTS(self.__game.getGame),
         "minmax_mobilite": lambda joueur: MinMax(
             self.__game.getGame,
             joueur,
@@ -25,7 +25,12 @@ class Game:
             joueur,
             typeHeuristique="territoire"
         ),
-        "stupidbot": lambda joueur: StupidBot(self.__game.getGame),
+        "minmax_mixte": lambda joueur: MinMax(
+            self.__game.getGame,
+            joueur,
+            typeHeuristique="mixte"
+        ),
+        "stupidbot": lambda _: StupidBot(self.__game.getGame),
         "glouton": lambda joueur: Glouton(self.__game.getGame, joueur),
         }
         
@@ -52,14 +57,12 @@ class Game:
                     quitted = True
                     
                 if event.type == pygame.MOUSEBUTTONDOWN:
-                    #humain
                     if (isinstance(self.__player, Humain)):
                         x, y = self.__player.getMove()
 
             if quitted:
                 break
 
-            #ai
             if not isinstance(self.__player, Humain):
                 x, y = self.__player.getMove()
                 
@@ -85,7 +88,6 @@ class Game:
                 result_text = f"Joueur {gagnant} gagne"
                 accent_color = (93, 210, 130)
 
-            # fond sombre semi-transparent
             overlay = pygame.Surface(screen.get_size(), pygame.SRCALPHA)
             overlay.fill((9, 12, 18, 170))
             screen.blit(overlay, (0, 0))
@@ -101,7 +103,6 @@ class Game:
             pygame.draw.rect(screen, (23, 31, 41), panel_rect, border_radius=20)
             pygame.draw.rect(screen, (98, 118, 143), panel_rect, 2, border_radius=20)
 
-            # bandeau haut inspiré de chess.com
             top_bar = pygame.Rect(panel_x, panel_y, panel_w, 54)
             pygame.draw.rect(screen, (15, 23, 31), top_bar, border_radius=20)
 
@@ -128,7 +129,6 @@ class Game:
             hint_rect = hint_text.get_rect(center=(screen_rect.centerx, panel_y + 196))
             screen.blit(hint_text, hint_rect)
 
-            # bouton discret au style chess.com
             button_rect = pygame.Rect(screen_rect.centerx - 110, panel_y + 214, 220, 28)
             pygame.draw.rect(screen, (40, 52, 72), button_rect, border_radius=14)
             pygame.draw.rect(screen, (112, 130, 170), button_rect, 1, border_radius=14)
@@ -150,5 +150,5 @@ class Game:
                 self.__game.getClock.tick(30)
 
 if __name__ == "__main__":
-    game = Game("minmax", "mcts",8,10)
+    game = Game("minmax_mobilite", "mcts", 8, 10)
     game.run()

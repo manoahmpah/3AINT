@@ -50,7 +50,13 @@ uv run 3aint
 Un menu s'ouvre avec deux modes :
 
 - **1 contre 1** : choisissez le type de chaque joueur (humain ou IA) et la taille du plateau (`m` lignes × `n` colonnes). À la fin, un écran indique le gagnant ou le match nul ; appuyez sur **Échap** pour quitter.
-- **Tournoi** : toutes les IA s'affrontent automatiquement (voir [Tournoi](tournoi.md)).
+- **Tournoi** : choisissez la taille du plateau et le nombre de parties par couple, puis toutes les IA s'affrontent automatiquement (voir [Tournoi](tournoi.md)).
+
+Pour lancer un tournoi sans interface graphique (par exemple 100 parties par couple) :
+
+```bash
+uv run 3aint tournoi --parties 100 --sans-affichage
+```
 
 ## Lancer les tests
 

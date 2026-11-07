@@ -2,7 +2,7 @@
 
 ## `Home`
 
-*Fichier : `src/aint3/__init__.py`* — menu d'accueil, lancé par `main()` (commande `3aint`).
+*Fichier : `src/aint3/__init__.py`* — menu d'accueil, lancé par `main()` (commande `3aint`). `main()` lance directement le tournoi en ligne de commande si on écrit `3aint tournoi [options]`.
 
 | Attribut | Type | Description |
 |---|---|---|
@@ -10,10 +10,11 @@
 
 | Méthode | Description |
 |---|---|
-| `run()` | boucle pygame (fenêtre 800 × 600). Page `home` : boutons **1 contre 1** et **Tournoi**. Page `1v1` : deux champs de saisie pour `m` et `n` (chiffres uniquement, 3 caractères max), deux colonnes de sélection des joueurs, boutons **Valider** et **Retour**. Valider vérifie que `m` et `n` sont des entiers strictement positifs puis crée et lance un `Game`. |
+| `run()` | boucle pygame (fenêtre 800 × 600). Page `home` : boutons **1 contre 1** et **Tournoi**. Page `tournoi` : trois champs de saisie (`m`, `n`, nombre de parties par couple, 100 par défaut), un bouton qui active ou non l'affichage de la première partie de chaque couple, boutons **Lancer** et **Retour** ; Lancer vérifie les valeurs puis crée et lance un `Tournoi`. Page `1v1` : deux champs de saisie pour `m` et `n` (chiffres uniquement, 3 caractères max), deux colonnes de sélection des joueurs, boutons **Valider** et **Retour**. Valider vérifie que `m` et `n` sont des entiers strictement positifs puis crée et lance un `Game`. |
+| `__draw_running(screen, font, small_font)` *(statique)* | affiche « Tournoi en cours… » pendant le calcul |
 | `__draw_button(screen, font, text, bounds)` *(statique)* | dessine un rectangle et centre le texte dedans |
 
-Variables locales importantes de `run()` : `players` (noms des joueurs proposés), `selected_players` (indice choisi pour chaque joueur), `board_sizes` (texte saisi pour `m` et `n`), `page` (page affichée), `notice` (message d'erreur ou d'information).
+Variables locales importantes de `run()` : `players` (noms des joueurs proposés), `selected_players` (indice choisi pour chaque joueur), `board_sizes` (texte saisi pour `m` et `n`), `tournoi_fields` (texte saisi pour `m`, `n` et le nombre de parties du tournoi), `show_games` (affichage des parties du tournoi), `page` (page affichée), `notice` (message d'erreur ou d'information).
 
 ---
 
@@ -24,7 +25,7 @@ Variables locales importantes de `run()` : `players` (noms des joueurs proposés
 | Attribut | Type | Description |
 |---|---|---|
 | `__game` | `ManicMinelayersGUI` | fenêtre et partie |
-| `__possiblesPlayersTypes` | `dict[str, lambda]` | fabrique : nom → constructeur du joueur |
+| `__possiblesPlayersTypes` | `dict[str, lambda]` | fabrique : nom → constructeur du joueur (chaque joueur reçoit la partie) |
 | `__player1`, `__player2` | joueur | instances créées depuis les noms |
 | `__playerToPlay` | `int` | numéro du joueur courant |
 | `__player` | joueur | instance du joueur courant |
@@ -63,11 +64,27 @@ Variables locales importantes de `run()` : `players` (noms des joueurs proposés
 
 | Attribut | Type | Défaut | Description |
 |---|---|---|---|
-| `__nbParties` | `int` | `10` | parties par confrontation |
+| `__nbParties` | `int` | `100` | parties par couple d'IA |
 | `__m`, `__n` | `int` | `5`, `10` | taille du plateau |
-| `__game` | `ManicMinelayersGUI \| None` | `None` | fenêtre de la partie affichée (créée pendant `run`) |
+| `__afficher` | `bool` | `True` | affiche la première partie de chaque couple |
+| `__delaiAffichage` | `int` | `300` | pause en ms entre deux coups affichés |
+| `__dossierResultats` | `str \| None` | `"resultats"` | dossier du fichier JSON (`None` : pas d'export) |
+| `__game` | `ManicMinelayersGUI \| None` | `None` | fenêtre de la partie affichée (recréée pour la première partie de chaque couple) |
+| `__interrompu` | `bool` | `False` | vrai si la fenêtre a été fermée pendant le tournoi |
+| `__fabricants` | `dict[str, lambda]` | — | nom de l'IA → constructeur `(joueur, jeu) → IA` |
+| `__statsParPaire` | `list[dict]` | `[]` | statistiques de chaque couple (voir [Tournoi](../tournoi.md#statistiques-produites)) |
+| `__statsParIA` | `dict[str, dict[str, int]]` | `{}` | bilan de chaque IA, en commençant / sans commencer |
 
 | Méthode | Description |
 |---|---|
-| `run()` | fait jouer chaque paire d'IA `nbParties` fois en alternant qui commence, affiche la première partie de chaque paire, met à jour `stats` et affiche l'écran de résultats. Renvoie `stats`. |
-| `obtenir_coup(joueur, jeu)` *(fonction locale)* | demande le coup au joueur via `getMove()` ; si le coup renvoyé n'est pas licite, joue le premier coup licite |
+| `run()` | fait jouer chaque couple d'IA `nbParties` fois en alternant qui commence, affiche la progression dans le terminal, exporte les résultats et affiche l'écran final. Renvoie `getStatsParPaire`. |
+| `__jouerPartie(premier, second, afficher)` | joue une partie (dans la GUI avec pause entre les coups si `afficher`) ; renvoie le gagnant, ou `None` si la fenêtre est fermée |
+| `__obtenirCoup(joueur, jeu)` *(statique)* | demande le coup au joueur via `getMove()` ; lève `RuntimeError` si le coup n'est pas licite |
+| `__enregistrerResultat(paire, premier, second, gagnant)` | met à jour les compteurs du couple et des deux IA |
+| `__attendre(duree)` | pause en ms en continuant à lire les événements ; `False` si la fenêtre est fermée |
+| `resume()` | texte des tableaux de résultats (par couple, par IA, influence du premier joueur) |
+| `__exporter()` | écrit `tournoi_<date>.json` (paramètres, statistiques par couple et par IA) |
+| `__afficherResultats()` | écran pygame des résultats, jusqu'à la fermeture de la fenêtre |
+| `getStatsParPaire`, `getStatsParIA`, `getNbParties`, `getInterrompu` *(propriétés)* | accesseurs (les statistiques sont renvoyées sous forme de copies) |
+
+`lancerDepuisLigneDeCommande(arguments)` *(fonction du module)* lit les options `--parties`, `-m`, `-n`, `--delai` et `--sans-affichage`, puis lance un `Tournoi`.

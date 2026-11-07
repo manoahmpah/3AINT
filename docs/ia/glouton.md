@@ -22,6 +22,7 @@ Le joueur glouton choisit le coup qui donne **la meilleure position juste après
 
 | Paramètre | Défaut | Rôle |
 |---|---|---|
+| `jeu` | — | Partie en cours (instance de `ManicMinelayers`) |
 | `joueur` | — | Numéro du joueur (1 ou 2) |
 | `k` | `1` | Poids de la mobilité adverse |
 

@@ -15,7 +15,6 @@ class ManicMinelayersGUI:
 
         self.__screen = pygame.display.set_mode(((100 * n), 100 * m))
         self.__clock = pygame.time.Clock()
-        # LMAO c'était chargé 60 fois par seconde avant, là c'est juste une fois
         self.__whiteKnight = pygame.transform.scale(whiteKnight.convert_alpha(), (100, 100))
         self.__blackKnight = pygame.transform.scale(blackKnight.convert_alpha(), (100, 100))
     def display(self):
@@ -27,9 +26,10 @@ class ManicMinelayersGUI:
             for j in range(self.__game.getN):
                 pygame.draw.rect(self.__screen, COLOR[(i + j) % 2], (100*j, 100*i, 100, 100))
 
-                if board[i][j] == 1: self.__screen.blit(self.__blackKnight, (100*j, 100*i))
-                elif board[i][j] == 2: self.__screen.blit(self.__whiteKnight, (100*j, 100*i))
-                elif board[i][j] == 3: pygame.draw.rect(self.__screen, (235, 97, 80), (100*j, 100*i, 100, 100))
+                eltBoard = board[i][j]
+                if eltBoard == 1: self.__screen.blit(self.__blackKnight, (100*j, 100*i))
+                elif eltBoard == 2: self.__screen.blit(self.__whiteKnight, (100*j, 100*i))
+                elif eltBoard == 3: pygame.draw.rect(self.__screen, (235, 97, 80), (100*j, 100*i, 100, 100))
 
     @property
     def getGame(self):

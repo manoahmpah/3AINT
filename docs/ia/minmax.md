@@ -39,6 +39,7 @@ Choisies avec le paramètre `typeHeuristique` :
 
 | Paramètre | Défaut | Rôle |
 |---|---|---|
+| `jeu` | — | Partie en cours (instance de `ManicMinelayers`) |
 | `joueur` | — | Numéro du joueur (1 ou 2) |
 | `profondeurMax` | `6` | Profondeur de recherche |
 | `typeHeuristique` | `"mixte"` | `"mobilite"`, `"territoire"` ou `"mixte"` |

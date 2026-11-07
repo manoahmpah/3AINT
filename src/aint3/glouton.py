@@ -32,10 +32,10 @@ class Glouton:
         return len(jeu.getMovesOf(moi)) - self.__k * len(jeu.getMovesOf(adv))
 
 
-    def meilleurCoup(self) -> tuple[int, int] | tuple[None, None]:
+    def getMove(self) -> tuple[int, int] | tuple[None, None]:
         #la on choisi le meilleur coup donc on simule tt les coups possibles et on prend celui qui a la meilleure "evaluation"
         coups = self.__jeu.getLegalMoves()
-        if not coups: return None
+        if not coups: return None, None
         meilleurs, valeurMaxi = [], None
         for coup in coups:
             jeuNouveau = self.__jeu.copy()
@@ -50,8 +50,8 @@ class Glouton:
 
     def jouer(self) -> bool:
         """Joue le meilleur coup directement sur une partie existante."""
-        coup = self.meilleurCoup()
-        if coup is None:
+        coup = self.getMove()
+        if coup == (None, None):
             return False
         self.__jeu.play(*coup)
         return True

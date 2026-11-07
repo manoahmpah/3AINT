@@ -42,10 +42,10 @@ Représente une partie : le plateau, les pions, le joueur dont c'est le tour, et
 
 ### Accesseurs (propriétés)
 
-`getBoard`, `getPlayerToPlay`, `getNPlayers`, `getM`, `getN`, `getPositions` renvoient l'attribut correspondant. Ce sont des `@property` : on les lit sans parenthèses (`jeu.getPlayerToPlay`).
+`getPlayerToPlay`, `getNPlayers`, `getM`, `getN` renvoient l'attribut correspondant ; `getBoard` et `getPositions` en renvoient une copie sous forme de tuples. Ce sont des `@property` : on les lit sans parenthèses (`jeu.getPlayerToPlay`).
 
-!!! warning "Référence, pas copie"
-    `getBoard` et `getPositions` renvoient la liste interne elle-même. Les IA ne doivent que **lire** ces valeurs ; pour simuler un coup, elles passent par `copy()`.
+!!! note "Copie, pas référence"
+    `getBoard` et `getPositions` renvoient des tuples : l'appelant ne peut pas modifier l'état interne de la partie. Pour simuler un coup, les IA passent par `copy()`.
 
 ### Détail de `copy()`
 

@@ -127,7 +127,7 @@ class MCTS:
                 break
         return self.__bestMove()
 
-    def play(self) -> tuple[int | None, int | None] :
+    def getMove(self) -> tuple[int | None, int | None] :
         #joue le coup choisi par le mcts (comme Human, StupidBot et MinMax) pareil jsp si on garde ou on degage pour que vos bots
         if self.__game.isOver():
             return None, None

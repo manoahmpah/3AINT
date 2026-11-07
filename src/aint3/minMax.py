@@ -106,7 +106,7 @@ class MinMax:
                     return valeurMini, coupMini
             return valeurMini, coupMini
 
-    def meilleurCoup(self) -> tuple[int | None, int | None]:
+    def getMove(self) -> tuple[int | None, int | None]:
         if self.__jeu.isOver(): return None, None
         _, coup = self.__minMax(self.__jeu, self.__profondeurMax, -math.inf, math.inf)
         return coup if coup is not None else (None, None)

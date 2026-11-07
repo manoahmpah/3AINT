@@ -4,7 +4,7 @@ Tout le code se trouve dans le paquet `src/aint3/`.
 
 ```mermaid
 flowchart TD
-    main["__init__.py<br/>menu (home) + main()"] --> game["game.py<br/>Game : partie 1 contre 1"]
+    main["__init__.py<br/>menu (Home) + main()"] --> game["game.py<br/>Game : partie 1 contre 1"]
     main --> tournoi["tournoi.py<br/>Tournoi"]
     game --> gui["manicMinelayersGUI.py<br/>affichage pygame"]
     tournoi --> gui

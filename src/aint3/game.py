@@ -10,36 +10,36 @@ import pygame
 
 class Game:
     def __init__(self, player1: str, player2: str, m: int = 5, n: int = 10) -> None:
-        self.game = ManicMinelayersGUI(m, n)
+        self.__game = ManicMinelayersGUI(m, n)
         
-        self.possiblesPlayersTypes = {
-        "humain": lambda joueur: Humain(self.game.getGame),
-        "mcts": lambda joueur: MCTS(self.game.getGame),
+        self.__possiblesPlayersTypes = {
+        "humain": lambda joueur: Humain(self.__game.getGame),
+        "mcts": lambda joueur: MCTS(self.__game.getGame),
         "minmax_mobilite": lambda joueur: MinMax(
-            self.game.getGame,
+            self.__game.getGame,
             joueur,
             typeHeuristique="mobilite"
         ),
         "minmax_territoire": lambda joueur: MinMax(
-            self.game.getGame,
+            self.__game.getGame,
             joueur,
             typeHeuristique="territoire"
         ),
-        "stupidbot": lambda joueur: StupidBot(self.game.getGame),
-        "glouton": lambda joueur: Glouton(self.game.getGame, joueur),
+        "stupidbot": lambda joueur: StupidBot(self.__game.getGame),
+        "glouton": lambda joueur: Glouton(self.__game.getGame, joueur),
         }
         
-        self.player1 = self.possiblesPlayersTypes[player1.lower()](1)
-        self.player2 = self.possiblesPlayersTypes[player2.lower()](2)
-        self.playerToPlay: int = 1
-        self.player = self.player1
+        self.__player1 = self.__possiblesPlayersTypes[player1.lower()](1)
+        self.__player2 = self.__possiblesPlayersTypes[player2.lower()](2)
+        self.__playerToPlay: int = 1
+        self.__player = self.__player1
         
-    def checkIfGameIsOver(self) -> bool:
-        return self.game.getGame.isOver()
+    def __checkIfGameIsOver(self) -> bool:
+        return self.__game.getGame.isOver()
     
-    def changeCurrentPlayer(self):
-        self.playerToPlay = self.game.getGame.getPlayerToPlay
-        return (self.player1, self.player2)[self.playerToPlay - 1]
+    def __changeCurrentPlayer(self):
+        self.__playerToPlay = self.__game.getGame.getPlayerToPlay
+        return (self.__player1, self.__player2)[self.__playerToPlay - 1]
     
     def run(self):
         running = True
@@ -53,35 +53,29 @@ class Game:
                     
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     #humain
-                    if (isinstance(self.player, Humain)):
-                        x, y = self.player.getTileClicked()
+                    if (isinstance(self.__player, Humain)):
+                        x, y = self.__player.getMove()
 
             if quitted:
                 break
 
             #ai
-            if (isinstance(self.player, MCTS)):
-                x, y = self.player.play()
-            elif (isinstance(self.player, MinMax)):
-                x, y = self.player.meilleurCoup()
-            elif (isinstance(self.player, StupidBot)):
-                x, y = self.player.getPos
-            elif (isinstance(self.player, Glouton)):
-                x, y = self.player.meilleurCoup()
+            if not isinstance(self.__player, Humain):
+                x, y = self.__player.getMove()
                 
             if x is not None and y is not None:
-                self.game.getGame.play(x, y)
-                self.player = self.changeCurrentPlayer()
+                self.__game.getGame.play(x, y)
+                self.__player = self.__changeCurrentPlayer()
                 x, y = None, None
-                running = not self.checkIfGameIsOver()
+                running = not self.__checkIfGameIsOver()
                 
-            self.game.clock.tick(60)
-            self.game.display()
+            self.__game.getClock.tick(60)
+            self.__game.display()
             pygame.display.update()
             
         if not quitted:
-            gagnant = self.game.getGame.getWinner()
-            screen = self.game.screen
+            gagnant = self.__game.getGame.getWinner()
+            screen = self.__game.getScreen
             screen_rect = screen.get_rect()
 
             if gagnant == 0:
@@ -153,7 +147,7 @@ class Game:
                     if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
                         pygame.quit()
                         raise SystemExit
-                self.game.clock.tick(30)
+                self.__game.getClock.tick(30)
 
 if __name__ == "__main__":
     game = Game("minmax", "mcts",8,10)

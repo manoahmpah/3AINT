@@ -4,11 +4,11 @@ from aint3.tournoi import Tournoi
 import os
 IMAGES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'images')
 
-class home :
+class Home:
     def __init__(self):
         #ici on affiche 2 bouttons pour que le user choisice entre le mode de 1v1 ou le mode de tournoi entre toutes les IA
         #il va aussi choisir la taille m et n du plateau de jeu
-        self.game: Game | None = None
+        self.__game: Game | None = None
 
 
     def run(self):
@@ -91,8 +91,8 @@ class home :
                                 first = players[selected_players[0]]
                                 second = players[selected_players[1]]
                                 notice = f"Partie : {first} contre {second}"
-                                self.game = Game(first, second, m, n)
-                                self.game.run()
+                                self.__game = Game(first, second, m, n)
+                                self.__game.run()
 
                                 running = False
                         elif pygame.Rect(25, 520, 150, 45).collidepoint(x, y):
@@ -105,8 +105,8 @@ class home :
             screen.blit(title, title.get_rect(center=(400, 85)))
 
             if page == "home":
-                self._draw_button(screen, font, "1 contre 1", (220, 220, 360, 70))
-                self._draw_button(screen, font, "Tournoi", (220, 320, 360, 70))
+                self.__draw_button(screen, font, "1 contre 1", (220, 220, 360, 70))
+                self.__draw_button(screen, font, "Tournoi", (220, 320, 360, 70))
             else:
                 size_heading = small_font.render("Taille du plateau", True, (255, 255, 255))
                 screen.blit(size_heading, size_heading.get_rect(center=(400, 125)))
@@ -138,8 +138,8 @@ class home :
                         pygame.draw.rect(screen, colour, rect, border_radius=6)
                         text = small_font.render(player, True, (255, 255, 255))
                         screen.blit(text, text.get_rect(center=rect.center))
-                self._draw_button(screen, font, "Valider", (300, 465, 200, 55))
-                self._draw_button(screen, small_font, "Retour", (25, 520, 150, 45))
+                self.__draw_button(screen, font, "Valider", (300, 465, 200, 55))
+                self.__draw_button(screen, small_font, "Retour", (25, 520, 150, 45))
 
             if notice:
                 text = small_font.render(notice, True, (255, 220, 100))
@@ -151,11 +151,11 @@ class home :
         pygame.quit()
 
     @staticmethod
-    def _draw_button(screen, font, text, bounds):
+    def __draw_button(screen, font, text, bounds):
         rect = pygame.Rect(bounds)
         pygame.draw.rect(screen, (75, 75, 100), rect, border_radius=0)
         label = font.render(text, True, (255, 255, 255))
         screen.blit(label, label.get_rect(center=rect.center))
 
 def main():
-    home().run()
+    Home().run()

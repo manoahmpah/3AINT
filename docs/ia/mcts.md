@@ -43,9 +43,9 @@ from aint3.MCTS import MCTS
 
 jeu = ManicMinelayers(5, 10)
 ia = MCTS(jeu, iterations_max=2000, temps_max=1.0)
-i, j = ia.play()
+i, j = ia.getMove()
 jeu.play(i, j)
 ```
 
 !!! note
-    `MCTS.play()` renvoie le coup choisi sans le jouer : c'est à l'appelant d'appeler `jeu.play(i, j)`.
+    `MCTS.getMove()` renvoie le coup choisi sans le jouer : c'est à l'appelant d'appeler `jeu.play(i, j)`.

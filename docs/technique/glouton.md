@@ -37,9 +37,9 @@ Le choix de cette mesure est justifié dans [Heuristiques — mobilité](heurist
 ## Pseudo-code
 
 ```text
-fonction meilleurCoup(jeu):
+fonction getMove():
     coups ← jeu.getLegalMoves()
-    si coups = [] : renvoyer None
+    si coups = [] : renvoyer (None, None)
     meilleurs ← [] ; valeurMax ← aucune
     pour chaque coup dans coups :
         copie ← jeu.copy()
@@ -55,9 +55,9 @@ fonction meilleurCoup(jeu):
 Code correspondant :
 
 ```python
-def meilleurCoup(self):
+def getMove(self):
     coups = self.__jeu.getLegalMoves()
-    if not coups: return None
+    if not coups: return None, None
     meilleurs, valeurMaxi = [], None
     for coup in coups:
         jeuNouveau = self.__jeu.copy()

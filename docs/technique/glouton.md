@@ -55,12 +55,12 @@ fonction meilleurCoup(jeu):
 Code correspondant :
 
 ```python
-def meilleurCoup(self, jeu):
-    coups = jeu.getLegalMoves()
+def meilleurCoup(self):
+    coups = self.__jeu.getLegalMoves()
     if not coups: return None
     meilleurs, valeurMaxi = [], None
     for coup in coups:
-        jeuNouveau = jeu.copy()
+        jeuNouveau = self.__jeu.copy()
         jeuNouveau.play(*coup)
         valeur = self.__evaluer(jeuNouveau)
         if valeurMaxi is None or valeur > valeurMaxi:
@@ -78,7 +78,7 @@ def meilleurCoup(self, jeu):
 | Liste `meilleurs` + `random.choice` | en cas d'égalité, le glouton ne joue pas toujours le premier coup de la liste : les parties varient, ce qui rend les statistiques du tournoi plus représentatives et le joueur moins prévisible |
 | Constantes `VICTOIRE` / `DEFAITE` à ±1000 | toujours au-dessus de toute valeur heuristique (au plus ±8k) |
 | Paramètre `k` | permet de régler le comportement (défensif ou agressif) sans changer le code |
-| Méthode `jouer(jeu)` | raccourci qui calcule et joue le coup, pratique pour faire s'affronter des gloutons dans une boucle |
+| Méthode `jouer()` | raccourci qui calcule et joue le coup, pratique pour faire s'affronter des gloutons dans une boucle |
 
 ## Exemple déroulé
 

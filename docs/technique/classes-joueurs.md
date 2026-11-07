@@ -6,22 +6,26 @@ Tous les joueurs produisent un coup `(i, j)` pour la partie en cours. Leur inter
 |---|---|
 | `Humain` | `getTileClicked()` lors d'un clic |
 | `StupidBot` | propriété `getPos` |
-| `Glouton` | `meilleurCoup(jeu)` (ou `jouer(jeu)` qui le joue directement) |
-| `MinMax` | `meilleurCoup(jeu)` |
-| `MCTS` | `play()` (la partie est donnée au constructeur) |
+| `Glouton` | `meilleurCoup()` (ou `jouer()` qui le joue directement) |
+| `MinMax` | `meilleurCoup()` |
+| `MCTS` | `play()` |
+
+Chaque joueur reçoit la partie en cours (`ManicMinelayers`) à sa construction.
 
 ---
 
 ## `Humain`
 
-*Fichier : `src/aint3/humain.py`* — aucun attribut.
+*Fichier : `src/aint3/humain.py`*
+
+| Attribut | Type | Description |
+|---|---|---|
+| `__jeu` | `ManicMinelayers` | partie en cours |
 
 | Méthode | Retour | Description |
 |---|---|---|
 | `getClickedPos()` | `tuple[int, int]` | position de la souris en pixels, inversée en `(y_pixel, x_pixel)` pour correspondre à l'ordre `(ligne, colonne)` |
-| `getTileClicked()` | `tuple[int, int]` | case cliquée : division entière par `100`, la taille d'une case dans `ManicMinelayersGUI` |
-
-`Game` vérifie ensuite que la case fait partie des coups licites avant de la jouer.
+| `getTileClicked()` | `tuple[int, int] \| tuple[None, None]` | case cliquée (division entière par `100`, la taille d'une case dans `ManicMinelayersGUI`) si elle fait partie des coups licites, sinon `(None, None)` |
 
 ---
 
@@ -51,17 +55,18 @@ Sert de référence minimale : toute IA doit le battre nettement.
 | `VICTOIRE` *(classe)* | `int` | `1000` | valeur d'une position gagnée |
 | `DEFAITE` *(classe)* | `int` | `-1000` | valeur d'une position perdue |
 | `NUL` *(classe)* | `int` | `0` | valeur d'un nul |
+| `__jeu` | `ManicMinelayers` | — | partie en cours |
 | `__joueur` | `int` | — | numéro du joueur contrôlé |
 | `__k` | `float` | `1` | poids de la mobilité adverse |
 
 | Méthode | Retour | Description |
 |---|---|---|
-| `__init__(joueur, k=1)` | — | initialise le joueur et le coefficient |
+| `__init__(jeu, joueur, k=1)` | — | initialise le joueur et le coefficient |
 | `__evaluer(jeu)` | `float` | évalue la position **après** notre coup : ±1000 / 0 si la partie est finie, sinon `coups(moi) - k × coups(adv)` |
-| `meilleurCoup(jeu)` | `tuple[int,int] \| None` | simule chaque coup licite sur une copie, garde ceux de meilleure évaluation et en tire un au hasard ; `None` s'il n'y a aucun coup |
-| `jouer(jeu)` | `bool` | joue directement `meilleurCoup` sur la partie ; `False` si aucun coup |
-| `getJoueur()`, `getK()` | | accesseurs (méthodes, avec parenthèses) |
-| `setJoueur(n)`, `setK(k)` | | mutateurs |
+| `meilleurCoup()` | `tuple[int,int] \| None` | simule chaque coup licite sur une copie, garde ceux de meilleure évaluation et en tire un au hasard ; `None` s'il n'y a aucun coup |
+| `jouer()` | `bool` | joue directement `meilleurCoup` sur la partie ; `False` si aucun coup |
+| `getJeu()`, `getJoueur()`, `getK()` | | accesseurs (méthodes, avec parenthèses) |
+| `setJeu(jeu)`, `setJoueur(n)`, `setK(k)` | | mutateurs |
 
 ---
 
@@ -73,6 +78,7 @@ Sert de référence minimale : toute IA doit le battre nettement.
 |---|---|---|---|
 | `VICTOIRE` / `DEFAITE` / `NUL` *(classe)* | `int` | `1000` / `-1000` / `0` | bornes de l'utilité |
 | `HEURISTIQUES` *(classe)* | `tuple[str, ...]` | `("mobilite", "territoire", "mixte")` | heuristiques autorisées |
+| `__jeu` | `ManicMinelayers` | — | partie en cours |
 | `__joueur` | `int` | — | joueur maximisant |
 | `__profondeurMax` | `int` | `6` | profondeur de recherche |
 | `__typeHeuristique` | `str` | `"mixte"` | heuristique utilisée aux feuilles |
@@ -90,9 +96,9 @@ Le constructeur et `setTypeHeuristique` lèvent `ValueError` si l'heuristique n'
 | `__territory(jeu)` | `int` | cases strictement plus proches de moi − cases strictement plus proches de l'adversaire |
 | `__heuristics(jeu)` | `float` | aiguillage vers l'heuristique choisie |
 | `__minMax(jeu, profondeur, alpha, beta)` | `(valeur, coup)` | recherche récursive avec élagage |
-| `meilleurCoup(jeu)` | `tuple` | lance `__minMax` à `profondeurMax` ; `(None, None)` si la partie est finie |
-| `getJoueur`, `getProfondeurMax`, `getTypeHeuristique` | | propriétés |
-| `setJoueur`, `setProfondeurMax`, `setTypeHeuristique` | | mutateurs |
+| `meilleurCoup()` | `tuple` | lance `__minMax` à `profondeurMax` ; `(None, None)` si la partie est finie |
+| `getJeu`, `getJoueur`, `getProfondeurMax`, `getTypeHeuristique` | | propriétés |
+| `setJeu`, `setJoueur`, `setProfondeurMax`, `setTypeHeuristique` | | mutateurs |
 
 ---
 

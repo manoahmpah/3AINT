@@ -53,7 +53,7 @@ from aint3.manicMinelayers import ManicMinelayers
 from aint3.minMax import MinMax
 
 jeu = ManicMinelayers(5, 10)
-ia = MinMax(joueur=1, profondeurMax=4, typeHeuristique="territoire")
-i, j = ia.meilleurCoup(jeu)
+ia = MinMax(jeu, joueur=1, profondeurMax=4, typeHeuristique="territoire")
+i, j = ia.meilleurCoup()
 jeu.play(i, j)
 ```

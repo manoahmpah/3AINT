@@ -86,5 +86,5 @@ def test_random_games_end_with_a_result():
 
 
 def test_minmax_returns_legal_move(placedGame):
-    coup = MinMax(1, profondeurMax=3).meilleurCoup(placedGame)
+    coup = MinMax(placedGame, 1, profondeurMax=3).meilleurCoup()
     assert coup in placedGame.getLegalMoves()

@@ -13,18 +13,20 @@ class Game:
         self.game = ManicMinelayersGUI(m, n)
         
         self.possiblesPlayersTypes = {
-        "humain": lambda joueur: Humain(),
+        "humain": lambda joueur: Humain(self.game.getGame),
         "mcts": lambda joueur: MCTS(self.game.getGame),
         "minmax_mobilite": lambda joueur: MinMax(
+            self.game.getGame,
             joueur,
             typeHeuristique="mobilite"
         ),
         "minmax_territoire": lambda joueur: MinMax(
+            self.game.getGame,
             joueur,
             typeHeuristique="territoire"
         ),
         "stupidbot": lambda joueur: StupidBot(self.game.getGame),
-        "glouton": lambda joueur: Glouton(joueur),
+        "glouton": lambda joueur: Glouton(self.game.getGame, joueur),
         }
         
         self.player1 = self.possiblesPlayersTypes[player1.lower()](1)
@@ -52,8 +54,7 @@ class Game:
                 if event.type == pygame.MOUSEBUTTONDOWN:
                     #humain
                     if (isinstance(self.player, Humain)):
-                        x, y = self.player.getTileClicked() 
-                        x, y = (x, y) if (x, y) in self.game.getGame.getLegalMoves() else (None, None)
+                        x, y = self.player.getTileClicked()
 
             if quitted:
                 break
@@ -62,11 +63,11 @@ class Game:
             if (isinstance(self.player, MCTS)):
                 x, y = self.player.play()
             elif (isinstance(self.player, MinMax)):
-                x, y = self.player.meilleurCoup(self.game.getGame)
+                x, y = self.player.meilleurCoup()
             elif (isinstance(self.player, StupidBot)):
                 x, y = self.player.getPos
             elif (isinstance(self.player, Glouton)):
-                x, y = self.player.meilleurCoup(self.game.getGame)
+                x, y = self.player.meilleurCoup()
                 
             if x is not None and y is not None:
                 self.game.getGame.play(x, y)

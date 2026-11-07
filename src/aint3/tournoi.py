@@ -16,12 +16,14 @@ class Tournoi:
         fabricants = {
         "MCTS": lambda joueur, jeu: MCTS(jeu),
         "stupideBot": lambda joueur, jeu: StupidBot(jeu),
-        "glouton": lambda joueur, jeu: Glouton(joueur),
+        "glouton": lambda joueur, jeu: Glouton(jeu, joueur),
         "minMax_mobilite": lambda joueur, jeu: MinMax(
+            jeu,
             joueur,
             typeHeuristique="mobilite"
         ),
         "minMax_territoire": lambda joueur, jeu: MinMax(
+            jeu,
             joueur,
             typeHeuristique="territoire"
         ),
@@ -40,11 +42,11 @@ class Tournoi:
             if not coups:
                 return None
             if isinstance(joueur, MinMax):
-                coup = joueur.meilleurCoup(jeu)
+                coup = joueur.meilleurCoup()
             elif isinstance(joueur, MCTS):
                 coup = joueur.play()
             elif isinstance(joueur, Glouton):
-                coup = joueur.meilleurCoup(jeu)
+                coup = joueur.meilleurCoup()
             else:
                 coup = joueur.getPos
             coup_tuple = tuple(coup)

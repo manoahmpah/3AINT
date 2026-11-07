@@ -4,7 +4,9 @@
 
 ## Aperçu
 
-<video src="image/README/1794066544967.mp4" controls width="100%"></video>
+
+https://github.com/user-attachments/assets/195296e0-680d-49eb-94c3-ca8ec39f76c1
+
 
 Si la vidéo ne s'affiche pas : [voir image/README/1794066544967.mp4](image/README/1794066544967.mp4).
 

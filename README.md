@@ -6,7 +6,7 @@
 
 <video src="image/README/1794066544967.mp4" controls width="100%"></video>
 
-Si la vidéo ne s'affiche pas : [voir exemple.mp4](exemple.mp4).
+Si la vidéo ne s'affiche pas : [voir image/README/1794066544967.mp4](image/README/1794066544967.mp4).
 
 ## Le jeu
 
